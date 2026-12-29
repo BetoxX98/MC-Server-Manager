@@ -1,0 +1,27 @@
+# Descargas en caché: se vuelven a obtener a partir de versions.json
+/java/
+/jars/
+
+# Servidores creados: mundos, configuración e IPs y nombres de jugadores
+/servers/
+
+# Logs de cada sesión (contienen rutas locales)
+/logs/
+
+# Modpacks personales
+*.mrpack
+
+# Compilación
+bin/
+obj/
+
+# Editores y sistema
+.vs/
+.vscode/
+.idea/
+*.user
+Thumbs.db
+desktop.ini
+
+# Configuración local de Claude Code
+.claude/settings.local.json
