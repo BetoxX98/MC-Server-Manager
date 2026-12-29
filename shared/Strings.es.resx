@@ -157,4 +157,10 @@
   <data name="LogStopRequested" xml:space="preserve"><value>Se pide parar el servidor de '{0}'.</value></data>
   <data name="ExternalConsole" xml:space="preserve"><value>Este servidor se ha abierto fuera de la aplicación. Su consola está en su propia ventana.</value></data>
   <data name="StatusStopping" xml:space="preserve"><value>Deteniendo</value></data>
+  <data name="Restart" xml:space="preserve"><value>Reiniciar</value></data>
+  <data name="Save" xml:space="preserve"><value>Guardar</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>Debes reiniciar el servidor.</value></data>
+  <data name="ServerImageHint" xml:space="preserve"><value>Sustituir este archivo por otro con el mismo nombre.</value></data>
+  <data name="OneSettingModified" xml:space="preserve"><value>1 ajuste modificado</value></data>
+  <data name="SettingsModified" xml:space="preserve"><value>{0} ajustes modificados</value></data>
 </root>

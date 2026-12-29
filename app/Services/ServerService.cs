@@ -28,6 +28,9 @@ internal sealed class ServerService
     // Los de fuera a los que se les ha pedido parar y aún no han terminado.
     private readonly HashSet<string> _stopping = new(StringComparer.OrdinalIgnoreCase);
 
+    // Por carpeta, el valor que tenía cada propiedad guardada con el servidor ya encendido.
+    private readonly Dictionary<string, Dictionary<string, string?>> _unapplied = new(StringComparer.OrdinalIgnoreCase);
+
     public ServerService(DispatcherQueue ui, SettingsService settings, string root)
     {
         _ui = ui;
@@ -110,6 +113,7 @@ internal sealed class ServerService
             _pending.Clear();
             Console.Clear();
             process.Start();
+            Applied(DirectoryOf(server));
 
             Active = process;
             ConsoleOwner = server;
@@ -142,6 +146,7 @@ internal sealed class ServerService
         {
             await Task.Run(() => ServerControl.StopAsync(directory));
             _external.Remove(directory);
+            Applied(directory);
             return null;
         }
         catch (IOException ex)
@@ -154,6 +159,71 @@ internal sealed class ServerService
             _stopping.Remove(directory);
             RaiseChanged();
         }
+    }
+
+    /// <summary>Para el servidor y lo vuelve a encender. Devuelve el error si no se puede.</summary>
+    public async Task<string?> RestartAsync(ServerEntry server)
+    {
+        if (IsOwn(server))
+        {
+            var process = Active!;
+            process.Stop();
+            await process.Exited;
+
+            // El aviso del proceso puede no haber llegado todavía.
+            if (Active == process)
+                Active = null;
+        }
+        else if (await StopAsync(server) is { } error)
+        {
+            return error;
+        }
+
+        return Start(server);
+    }
+
+    /// <summary>Guarda cambios del server.properties. Con el servidor encendido no se aplican hasta reiniciarlo.</summary>
+    public void SaveProperties(ServerEntry server, IReadOnlyDictionary<string, string> changes)
+    {
+        var directory = DirectoryOf(server);
+        var current = ServerProperties.Read(directory);
+
+        if (StateOf(server) != ServerState.Stopped)
+        {
+            if (!_unapplied.TryGetValue(directory, out var originals))
+                _unapplied[directory] = originals = [];
+
+            foreach (var key in changes.Keys)
+                originals.TryAdd(key, current.GetValueOrDefault(key));
+        }
+
+        try
+        {
+            foreach (var (key, value) in changes)
+                ServerProperties.Set(directory, key, value);
+        }
+        finally
+        {
+            RaiseChanged();
+        }
+    }
+
+    /// <summary>True si lo guardado ya no coincide con lo que tenía el servidor encendido.</summary>
+    public bool NeedsRestart(ServerEntry server)
+    {
+        var directory = DirectoryOf(server);
+
+        if (StateOf(server) == ServerState.Stopped || !_unapplied.TryGetValue(directory, out var originals))
+            return false;
+
+        var current = ServerProperties.Read(directory);
+        return originals.Any(original => current.GetValueOrDefault(original.Key) != original.Value);
+    }
+
+    // El servidor va a leer, o ha dejado de usar, lo que hay en disco.
+    private void Applied(string directory)
+    {
+        _unapplied.Remove(directory);
     }
 
     public void Delete(ServerEntry server)
@@ -222,6 +292,10 @@ internal sealed class ServerService
 
             if (!_external.SetEquals(running))
             {
+                // Los que se han cerrado leerán lo guardado la próxima vez.
+                foreach (var closed in _external.Except(running, StringComparer.OrdinalIgnoreCase))
+                    Applied(closed);
+
                 _external = new HashSet<string>(running, StringComparer.OrdinalIgnoreCase);
                 RaiseChanged();
             }

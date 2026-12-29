@@ -157,4 +157,10 @@
   <data name="LogStopRequested" xml:space="preserve"><value>Stop requested for the server at '{0}'.</value></data>
   <data name="ExternalConsole" xml:space="preserve"><value>This server was started outside the application. Its console is in its own window.</value></data>
   <data name="StatusStopping" xml:space="preserve"><value>Stopping</value></data>
+  <data name="Restart" xml:space="preserve"><value>Restart</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="RestartRequired" xml:space="preserve"><value>The server must be restarted.</value></data>
+  <data name="ServerImageHint" xml:space="preserve"><value>Replace this file with another one with the same name.</value></data>
+  <data name="OneSettingModified" xml:space="preserve"><value>1 setting modified</value></data>
+  <data name="SettingsModified" xml:space="preserve"><value>{0} settings modified</value></data>
 </root>

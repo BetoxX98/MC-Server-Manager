@@ -20,4 +20,9 @@
                       PublicClass="true" />
   </ItemGroup>
 
+  <!-- La imagen con la que se crean los servidores. -->
+  <ItemGroup>
+    <EmbeddedResource Include="server-icon.png" LogicalName="McServerManager.Core.server-icon.png" />
+  </ItemGroup>
+
 </Project>

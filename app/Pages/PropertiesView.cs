@@ -17,13 +17,19 @@ internal sealed partial class PropertiesView : Grid
 
     // Se recuerdan mientras se está en el servidor, aunque se cambie de pestaña.
     private readonly HashSet<PropertyCategory> _collapsed = [];
-    private string _directory = "";
+    // Lo que hay en el fichero y lo cambiado sin guardar.
+    private readonly Dictionary<string, string> _saved = [];
+    private readonly Dictionary<string, string> _changes = [];
+    private readonly TextBlock _count = new() { HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center };
+    // Fijo abajo, en su propia fila: nunca tapa las tarjetas.
+    private readonly Border _footer = new() { BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(0, 12, 0, 0), Visibility = Visibility.Collapsed };
 
     public PropertiesView()
     {
         RowSpacing = 4;
         RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         RowDefinitions.Add(new RowDefinition());
+        RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
 
         AutomationProperties.SetName(_filter, Strings.FilterByName);
         AutomationProperties.SetName(_category, Strings.Category);
@@ -33,7 +39,28 @@ internal sealed partial class PropertiesView : Grid
         var bar = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
         bar.Children.Add(_filter);
         bar.Children.Add(_category);
-        Children.Add(bar);
+
+        var top = new Grid { ColumnSpacing = 8, Margin = new Thickness(0, 0, 16, 0) };
+        top.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        top.ColumnDefinitions.Add(new ColumnDefinition());
+        _count.Style = (Style)Application.Current.Resources["CaptionTextBlockStyle"];
+        SetColumn(_count, 1);
+        top.Children.Add(bar);
+        top.Children.Add(_count);
+        Children.Add(top);
+
+        var save = new Button
+        {
+            Content = Strings.Save,
+            MinWidth = 96,
+            HorizontalAlignment = HorizontalAlignment.Right,
+            Style = (Style)Application.Current.Resources["AccentButtonStyle"]
+        };
+        save.Click += async (_, _) => await SaveAsync();
+        _footer.Child = save;
+        _footer.BorderBrush = (Brush)Application.Current.Resources["DividerStrokeColorDefaultBrush"];
+        SetRow(_footer, 2);
+        Children.Add(_footer);
 
         var scroller = new ScrollViewer { Content = _sections };
         SetRow(scroller, 1);
@@ -42,13 +69,19 @@ internal sealed partial class PropertiesView : Grid
 
     private sealed record Section(PropertyCategory Category, FrameworkElement Root, CardGrid Cards, Button Toggle);
 
-    /// <summary>Lee el fichero y monta una tarjeta por propiedad. Se guarda al cambiarla.</summary>
-    public void Load(string directory)
+    /// <summary>Guarda los cambios. Devuelve el error si no se puede.</summary>
+    public Func<IReadOnlyDictionary<string, string>, string?>? SaveChanges { get; set; }
+
+    public bool HasChanges => _changes.Count > 0;
+
+    /// <summary>Lee el fichero y monta una tarjeta por propiedad. Nada se guarda hasta pulsar Guardar.</summary>
+    public void Load(string directory, string version)
     {
-        _directory = directory;
+        _saved.Clear();
+        _changes.Clear();
+        ShowSave();
         _sections.Children.Clear();
         _groups.Clear();
-
         var values = ServerProperties.Read(directory);
 
         foreach (var category in Enum.GetValues<PropertyCategory>())
@@ -56,10 +89,16 @@ internal sealed partial class PropertiesView : Grid
             var name = Labels.Category(category);
             var keys = values.Keys.Where(key => PropertyCategories.Of(key) == category).Order().ToList();
 
-            if (keys.Count == 0)
+            // La imagen del servidor va con lo general, aunque no sea una propiedad del fichero.
+            var withIcon = category == PropertyCategory.General && ServerIcon.IsSupported(version);
+
+            if (keys.Count == 0 && !withIcon)
                 continue;
 
             var cards = new CardGrid();
+
+            if (withIcon)
+                cards.Children.Add(IconCard(directory));
 
             foreach (var key in keys)
                 cards.Children.Add(Card(key, values[key]));
@@ -174,6 +213,15 @@ internal sealed partial class PropertiesView : Grid
         }
     }
 
+    private static Border IconCard(string directory)
+    {
+        var icon = new ServerIconCard();
+        icon.Load(directory);
+
+        // La etiqueta es por lo que se filtra, como las demás por su clave.
+        return new Border { Style = (Style)Application.Current.Resources["CardStyle"], Child = icon, Tag = ServerIcon.FileName };
+    }
+
     private Border Card(string key, string value)
     {
         var content = new StackPanel { Spacing = 6 };
@@ -241,34 +289,64 @@ internal sealed partial class PropertiesView : Grid
 
     private FrameworkElement Editor(string key, string value)
     {
+        _saved[key] = value;
+
         if (value is "true" or "false")
         {
             var toggle = new ToggleSwitch { IsOn = value == "true", MinWidth = 0, OnContent = Strings.On, OffContent = Strings.Off };
-            toggle.Toggled += (_, _) => Save(key, toggle.IsOn ? "true" : "false");
+            toggle.Toggled += (_, _) => Change(key, toggle.IsOn ? "true" : "false");
             AutomationProperties.SetName(toggle, key);
             return toggle;
         }
 
         var box = new TextBox { Text = value };
-        var saved = value;
-        box.LostFocus += (_, _) =>
-        {
-            if (box.Text != saved)
-                Save(key, saved = box.Text);
-        };
+        box.TextChanged += (_, _) => Change(key, box.Text);
         AutomationProperties.SetName(box, key);
         return box;
     }
 
-    private void Save(string key, string value)
+    // Volver al valor guardado no cuenta como cambio.
+    private void Change(string key, string value)
     {
-        try
-        {
-            ServerProperties.Set(_directory, key, value);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            SessionLog.Write(LogLevel.Error, ex.ToString());
-        }
+        if (_saved[key] == value)
+            _changes.Remove(key);
+        else
+            _changes[key] = value;
+
+        ShowSave();
     }
+
+    // El contador arriba y el botón abajo, solo cuando hay cambios.
+    private void ShowSave()
+    {
+        _footer.Visibility = _count.Visibility = HasChanges ? Visibility.Visible : Visibility.Collapsed;
+        _count.Text = _changes.Count == 1
+            ? Strings.OneSettingModified
+            : string.Format(Strings.SettingsModified, _changes.Count);
+    }
+
+    private async Task SaveAsync()
+    {
+        if (SaveChanges?.Invoke(_changes) is { } error)
+        {
+            await ShowErrorAsync(error);
+            return;
+        }
+
+        foreach (var (key, value) in _changes)
+            _saved[key] = value;
+
+        _changes.Clear();
+        ShowSave();
+    }
+
+    private async Task ShowErrorAsync(string message) =>
+        await new ContentDialog
+        {
+            XamlRoot = XamlRoot,
+            RequestedTheme = ActualTheme,
+            Title = Strings.Error,
+            Content = message,
+            CloseButtonText = Strings.Ok
+        }.ShowAsync();
 }

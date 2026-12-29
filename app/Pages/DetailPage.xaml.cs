@@ -31,6 +31,7 @@ internal sealed partial class DetailPage : UserControl, IPage
         _server = server;
         InitializeComponent();
 
+        SettingsPanel.SaveChanges = changes => Try(() => _servers.SaveProperties(_server, changes));
         _type = ServerCatalog.TypeOf(Directory);
         Detail.Text = string.Format(Strings.DetailFormat, server.Version, _type);
         ModsButton.Visibility = Visible(_type == ServerType.Fabric);
@@ -75,7 +76,11 @@ internal sealed partial class DetailPage : UserControl, IPage
 
         StartButton.Visibility = Visible(!_servers.IsAnyRunning);
         StopButton.Visibility = Visible(state == ServerState.Running);
+        RestartButton.Visibility = Visible(state == ServerState.Running);
         CopyButton.Visibility = Visible(state == ServerState.Running);
+        var needsRestart = _servers.NeedsRestart(_server);
+        RestartNotice.IsOpen = needsRestart;
+        RestartNotice.Visibility = Visible(needsRestart);
         CommandBox.Visibility = Visible(_servers.IsOwn(_server));
         ExternalNotice.Visibility = Visible(isExternal);
 
@@ -104,7 +109,33 @@ internal sealed partial class DetailPage : UserControl, IPage
             await ShowErrorAsync(error);
     }
 
-    private async Task ShowErrorAsync(string message) =>
+    private async void OnRestartClick(object sender, RoutedEventArgs e)
+    {
+        if (await _servers.RestartAsync(_server) is { } error)
+            await ShowErrorAsync(error);
+    }
+
+    // Devuelve el error si no se puede guardar.
+    private static string? Try(Action save)
+    {
+        try
+        {
+            save();
+            return null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            SessionLog.Write(LogLevel.Error, ex.ToString());
+            return ex.Message;
+        }
+    }
+
+    private async Task ShowErrorAsync(string message)
+    {
+        // Parar o reiniciar tarda: puede que ya no se esté en la página.
+        if (XamlRoot is null)
+            return;
+
         await new ContentDialog
         {
             XamlRoot = XamlRoot,
@@ -113,6 +144,7 @@ internal sealed partial class DetailPage : UserControl, IPage
             Content = message,
             CloseButtonText = Strings.Ok
         }.ShowAsync();
+    }
 
     private void OnCopyClick(object sender, RoutedEventArgs e)
     {
@@ -146,8 +178,9 @@ internal sealed partial class DetailPage : UserControl, IPage
         SettingsPanel.Visibility = Visible(sender.SelectedItem == SettingsTab);
         PlayersPanel.Visibility = Visible(sender.SelectedItem == PlayersTab);
 
-        if (sender.SelectedItem == SettingsTab)
-            SettingsPanel.Load(Directory);
+        // Con cambios sin guardar se dejan como están; al salir del servidor se pierden.
+        if (sender.SelectedItem == SettingsTab && !SettingsPanel.HasChanges)
+            SettingsPanel.Load(Directory, _server.Version);
     }
 
     #endregion

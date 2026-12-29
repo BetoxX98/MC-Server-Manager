@@ -30,16 +30,23 @@
                                                 </StackPanel>
                                             </StackPanel>
                                         </Button>
-                                        <Button Grid.Column="1" Width="40" Height="36" Padding="0" Background="Transparent" BorderThickness="0"
-                                                Tag="{x:Bind}" Click="OnStartClick" Visibility="{x:Bind StartVisibility}"
-                                                AutomationProperties.Name="{x:Bind res:Strings.Start}" ToolTipService.ToolTip="{x:Bind res:Strings.Start}">
-                                            <FontIcon Glyph="&#xF5B0;" FontSize="14" />
-                                        </Button>
-                                        <Button Grid.Column="1" Width="40" Height="36" Padding="0" Background="Transparent" BorderThickness="0"
-                                                Tag="{x:Bind}" Click="OnStopClick" Visibility="{x:Bind StopVisibility}"
-                                                AutomationProperties.Name="{x:Bind res:Strings.Stop}" ToolTipService.ToolTip="{x:Bind res:Strings.Stop}">
-                                            <FontIcon Glyph="&#xEE95;" FontSize="14" />
-                                        </Button>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
+                                            <Button Width="40" Height="36" Padding="0" Background="Transparent" BorderThickness="0"
+                                                    Tag="{x:Bind}" Click="OnStartClick" Visibility="{x:Bind StartVisibility}"
+                                                    AutomationProperties.Name="{x:Bind res:Strings.Start}" ToolTipService.ToolTip="{x:Bind res:Strings.Start}">
+                                                <FontIcon Glyph="&#xF5B0;" FontSize="14" />
+                                            </Button>
+                                            <Button Width="40" Height="36" Padding="0" Background="Transparent" BorderThickness="0"
+                                                    Tag="{x:Bind}" Click="OnStopClick" Visibility="{x:Bind StopVisibility}"
+                                                    AutomationProperties.Name="{x:Bind res:Strings.Stop}" ToolTipService.ToolTip="{x:Bind res:Strings.Stop}">
+                                                <FontIcon Glyph="&#xEE95;" FontSize="14" />
+                                            </Button>
+                                            <Button Width="40" Height="36" Padding="0" Background="Transparent" BorderThickness="0"
+                                                    Tag="{x:Bind}" Click="OnRestartClick" Visibility="{x:Bind StopVisibility}"
+                                                    AutomationProperties.Name="{x:Bind res:Strings.Restart}" ToolTipService.ToolTip="{x:Bind res:Strings.Restart}">
+                                                <FontIcon Glyph="&#xE72C;" FontSize="14" />
+                                            </Button>
+                                        </StackPanel>
                                         <Button Grid.Column="2" Width="40" Height="36" Padding="0" Background="Transparent" BorderThickness="0"
                                                 Tag="{x:Bind}" Click="OnFolderClick" AutomationProperties.Name="{x:Bind res:Strings.OpenFolder}" ToolTipService.ToolTip="{x:Bind res:Strings.OpenFolder}">
                                             <FontIcon Glyph="&#xE838;" FontSize="14" />

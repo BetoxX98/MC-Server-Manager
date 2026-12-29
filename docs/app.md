@@ -57,14 +57,15 @@ Aplicación de escritorio para preparar y manejar, en pocos segundos, un servido
 ```
 Mis servidores
 ├── Un servidor por fila: nombre, versión, tipo y estado
-│     └── arrancar / parar · abrir carpeta · borrar
+│     └── arrancar / parar / reiniciar · abrir carpeta · borrar
 └── Ajustes · Crear servidor
 ```
 
 El estado de cada servidor es **Apagado**, **Iniciando**, **Encendido** o **Deteniendo**.
 
-Mientras está iniciando o deteniéndose aparece una barra de carga y no se puede actuar sobre él: se ocultan arrancar, parar, copiar la dirección y borrar, también en el panel inferior. La consola sigue disponible.
+Mientras está iniciando o deteniéndose aparece una barra de carga y no se puede actuar sobre él: se ocultan arrancar, parar, reiniciar, copiar la dirección y borrar, también en el panel inferior. La consola sigue disponible.
 
+- **Reiniciar** para el servidor y lo vuelve a arrancar. Solo aparece con él encendido, en la lista y en el detalle. Los jugadores tienen que volver a entrar, y un servidor abierto fuera pasa a estar abierto desde la aplicación.
 - Al pulsar sobre un servidor se entra a [gestionarlo](#4-gestionar-un-servidor).
 - Borrar solo está disponible con el servidor apagado. Pide confirmación y elimina también su mundo.
 
@@ -127,7 +128,9 @@ Las propiedades del servidor (`server.properties`) en tarjetas, agrupadas en Gen
 - Se puede filtrar por nombre y por categoría.
 - Cada propiedad tiene un botón que la explica: un resumen en una frase y después el detalle (valores, límites y efectos).
 - Cada categoría se pliega y despliega. Al filtrar se muestra todo lo que coincide.
-- Los cambios se guardan solos y se aplican en el siguiente arranque.
+- **Imagen del servidor** (desde la versión 1.7): la que se ve en la lista de multijugador. Los servidores se crean con el icono de la aplicación. Está en la categoría General, con un botón que abre la carpeta; para cambiarla se sustituye `server-icon.png` por otro PNG de 64×64. Se aplica al arrancar y no genera aviso de reinicio.
+- Nada se guarda hasta pulsar **Guardar**. Al haber cambios, aparece fijo abajo y, arriba a la derecha, cuántos ajustes se han modificado. Al salir del servidor sin guardar se descartan.
+- Los cambios se aplican en el siguiente arranque. Si se guardan con el servidor encendido, se avisa de que hay que **reiniciarlo**. Los cambios hechos fuera de la aplicación no generan aviso.
 - Antes del primer arranque solo hay unas pocas propiedades; el servidor completa el resto.
 
 ### Jugadores

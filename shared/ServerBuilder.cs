@@ -20,6 +20,9 @@ public static class ServerBuilder
         WriteProperties(directory, version, configuration.Game);
         WriteStartScript(directory, javaExecutable, package.JarName, configuration.Launch);
 
+        if (ServerIcon.IsSupported(version.Minecraft))
+            ServerIcon.WriteDefault(directory);
+
         if (package.Type == ServerType.Fabric)
             Directory.CreateDirectory(Path.Combine(directory, "mods"));
 

@@ -32,6 +32,10 @@ Cuatro scripts para crear, arrancar, parar y borrar servidores de Minecraft desd
 - Borrar un servidor con su mundo. Si está encendido, hay que pararlo antes.
 - **Solo puede haber un servidor encendido a la vez.**
 
+### Imagen del servidor
+
+- Desde la versión 1.7, cada servidor se crea con el icono de MC Server Manager como `server-icon.png`, salvo que el modpack traiga el suyo. Para cambiarlo, sustituir ese archivo por otro PNG de 64×64.
+
 ### Forma de uso
 
 - **Interactiva:** pregunta lo que falte. Las listas permiten buscar escribiendo.

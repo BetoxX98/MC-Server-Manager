@@ -59,6 +59,12 @@ internal sealed partial class ServersPage : UserControl, IPage
             await ShowErrorAsync(error);
     }
 
+    private async void OnRestartClick(object sender, RoutedEventArgs e)
+    {
+        if (await _servers.RestartAsync(EntryOf(sender)) is { } error)
+            await ShowErrorAsync(error);
+    }
+
     private void OnFolderClick(object sender, RoutedEventArgs e) => Shell.OpenFolder(_servers.DirectoryOf(EntryOf(sender)));
 
     private async void OnDeleteClick(object sender, RoutedEventArgs e)
@@ -89,7 +95,12 @@ internal sealed partial class ServersPage : UserControl, IPage
         }
     }
 
-    private async Task ShowErrorAsync(string message) =>
+    private async Task ShowErrorAsync(string message)
+    {
+        // Parar o reiniciar tarda: puede que ya no se esté en la página.
+        if (XamlRoot is null)
+            return;
+
         await new ContentDialog
         {
             XamlRoot = XamlRoot,
@@ -98,4 +109,5 @@ internal sealed partial class ServersPage : UserControl, IPage
             Content = message,
             CloseButtonText = Strings.Ok
         }.ShowAsync();
+    }
 }
