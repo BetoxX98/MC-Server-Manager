@@ -39,6 +39,16 @@ CLI:
 dotnet run cli/create-server.cs
 ```
 
+## Instalador
+
+Para instalar la aplicación en otro PC sin el código ni .NET. Requiere [Inno Setup 6](https://jrsoftware.org/isinfo.php) en el equipo que lo genera (`winget install JRSoftware.InnoSetup`).
+
+```powershell
+dotnet run cli/build-installer.cs
+```
+
+Crea `artifacts/MCServerManager-Setup-<versión>.exe`. La versión se cambia en `app/McServerManager.App.csproj`.
+
 ## A tener en cuenta
 
 - En el primer arranque, un servidor Fabric descarga por su cuenta el servidor vanilla y sus librerías.

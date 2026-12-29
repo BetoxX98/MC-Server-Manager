@@ -75,6 +75,18 @@ public record AppPaths(string Root, string? ServersFolder = null)
 
     #endregion
 
+    #region Installer
+
+    public string AppProject => Path.Combine(Root, "app", "McServerManager.App.csproj");
+
+    public string InstallerScript => Path.Combine(Root, "installer", "McServerManager.iss");
+
+    public string ArtifactsDirectory => Path.Combine(Root, "artifacts");
+
+    public string PublishDirectory => Path.Combine(ArtifactsDirectory, "publish");
+
+    #endregion
+
     #region Modpacks
 
     public string ModpacksDirectory(MinecraftVersion version) => Path.Combine(Root, "modpacks", version.Minecraft);

@@ -32,5 +32,7 @@ Se descargan de NuGet al compilar.
 |---|---|
 | Ejecutar la CLI | Windows x64 y SDK de .NET 10.0.300 o superior |
 | Compilar la aplicación | Windows x64 y SDK de .NET 10 |
+| Generar el instalador | Lo anterior e [Inno Setup 6](https://jrsoftware.org/isinfo.php) |
+| Usar la aplicación instalada | Windows x64, versión 10 (2004) o posterior |
 
 Java no hay que instalarlo: lo descarga la propia herramienta.

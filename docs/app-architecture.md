@@ -47,6 +47,14 @@ flowchart TD
 | Consola y jugadores | Sí | No |
 | Parar | `stop` por su entrada | `ServerControl`, igual que la [CLI](cli-architecture.md#saber-si-está-encendido-y-pararlo) |
 
+## Instalador
+
+`cli/build-installer.cs` publica la aplicación con .NET incluido y la empaqueta con Inno Setup, según `installer/McServerManager.iss`.
+
+- Se instala en `%LOCALAPPDATA%\Programs\MC Server Manager`, sin administrador, porque la aplicación escribe en su propia carpeta.
+- Al actualizar o desinstalar se conservan los servidores, las descargas, los logs y los ajustes.
+- No está firmado, así que Windows puede avisar al ejecutarlo.
+
 ## Dependencias externas
 
 Las descargas, los servicios de internet y los paquetes están en [Dependencias](dependencies.md).

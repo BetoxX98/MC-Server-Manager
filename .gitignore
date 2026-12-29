@@ -15,6 +15,9 @@
 bin/
 obj/
 
+# Aplicación publicada e instalador
+/artifacts/
+
 # Editores y sistema
 .vs/
 .vscode/
