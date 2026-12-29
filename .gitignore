@@ -25,3 +25,6 @@ desktop.ini
 
 # Configuración local de Claude Code
 .claude/settings.local.json
+
+# Accesos directos (contienen rutas locales)
+*.lnk

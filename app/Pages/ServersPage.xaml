@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="McServerManager.App.Pages.ServersPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:res="using:McServerManager.Core"
+    xmlns:local="using:McServerManager.App"
+    xmlns:pages="using:McServerManager.App.Pages"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls">
+    <Grid RowDefinitions="*,Auto">
+        <ScrollViewer>
+            <StackPanel Margin="40,0,40,24" MaxWidth="560">
+                <TextBlock x:Name="Empty" Text="{x:Bind res:Strings.NoServers}" HorizontalAlignment="Center" Margin="0,28,0,32"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                <ItemsControl x:Name="List">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="pages:ServerRow">
+                            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,3" Padding="4,4,8,4">
+                                <StackPanel>
+                                    <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="4">
+                                        <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Background="Transparent" BorderThickness="0"
+                                                CornerRadius="6" Padding="10,8" Tag="{x:Bind}" Click="OnServerClick" AutomationProperties.Name="{x:Bind Name}">
+                                            <StackPanel Spacing="2">
+                                                <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" TextTrimming="CharacterEllipsis" />
+                                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                                    <local:StatusBadge State="{x:Bind State}" />
+                                                    <TextBlock Text="{x:Bind Detail}" Style="{StaticResource CaptionTextBlockStyle}"
+                                                               Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Grid.Column="1" Width="40" Height="36" Padding="0" Background="Transparent" BorderThickness="0"
+                                                Tag="{x:Bind}" Click="OnStartClick" Visibility="{x:Bind StartVisibility}"
+                                                AutomationProperties.Name="{x:Bind res:Strings.Start}" ToolTipService.ToolTip="{x:Bind res:Strings.Start}">
+                                            <FontIcon Glyph="&#xF5B0;" FontSize="14" />
+                                        </Button>
+                                        <Button Grid.Column="1" Width="40" Height="36" Padding="0" Background="Transparent" BorderThickness="0"
+                                                Tag="{x:Bind}" Click="OnStopClick" Visibility="{x:Bind StopVisibility}"
+                                                AutomationProperties.Name="{x:Bind res:Strings.Stop}" ToolTipService.ToolTip="{x:Bind res:Strings.Stop}">
+                                            <FontIcon Glyph="&#xEE95;" FontSize="14" />
+                                        </Button>
+                                        <Button Grid.Column="2" Width="40" Height="36" Padding="0" Background="Transparent" BorderThickness="0"
+                                                Tag="{x:Bind}" Click="OnFolderClick" AutomationProperties.Name="{x:Bind res:Strings.OpenFolder}" ToolTipService.ToolTip="{x:Bind res:Strings.OpenFolder}">
+                                            <FontIcon Glyph="&#xE838;" FontSize="14" />
+                                        </Button>
+                                        <Button Grid.Column="3" Width="40" Height="36" Padding="0" Background="Transparent" BorderThickness="0"
+                                                Tag="{x:Bind}" Click="OnDeleteClick" Visibility="{x:Bind DeleteVisibility}"
+                                                AutomationProperties.Name="{x:Bind res:Strings.Delete}" ToolTipService.ToolTip="{x:Bind res:Strings.Delete}">
+                                            <FontIcon Glyph="&#xE74D;" FontSize="14" />
+                                        </Button>
+                                    </Grid>
+                                    <ProgressBar Margin="10,0,2,2" IsIndeterminate="{x:Bind IsBusy}" Visibility="{x:Bind BusyVisibility}" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="1" Padding="24,16" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                Background="{ThemeResource LayerFillColorDefaultBrush}">
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                <Button Width="40" Height="32" Padding="0" Background="Transparent" BorderThickness="0" Click="OnSettingsClick"
+                        AutomationProperties.Name="{x:Bind res:Strings.Settings}" ToolTipService.ToolTip="{x:Bind res:Strings.Settings}">
+                    <FontIcon Glyph="&#xE713;" FontSize="18" />
+                </Button>
+                <Button Content="{x:Bind res:Strings.CreateServer}" MinWidth="96" Style="{StaticResource AccentButtonStyle}" Click="OnCreateClick" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

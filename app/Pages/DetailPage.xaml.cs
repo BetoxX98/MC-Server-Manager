@@ -1,0 +1,154 @@
+using McServerManager.App.Services;
+using McServerManager.Core;
+using Microsoft.UI.Dispatching;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
+using Windows.System;
+using DispatcherQueueTimer = Microsoft.UI.Dispatching.DispatcherQueueTimer;
+
+namespace McServerManager.App.Pages;
+
+/// <summary>Un servidor: consola, server.properties y jugadores.</summary>
+internal sealed partial class DetailPage : UserControl, IPage
+{
+    private readonly ServerService _servers;
+    private readonly ServerEntry _server;
+    private readonly ServerType _type;
+
+    // Las listas de operadores y baneados cambian en disco un momento después de cada comando.
+    private readonly DispatcherQueueTimer _playersRefresh;
+
+    private const string CopyGlyph = "\uE8C8";
+    private const string CopiedGlyph = "\uE73E";
+
+    // Lo que dura la marca de "copiado" antes de volver al icono de copiar.
+    private readonly DispatcherQueueTimer _copied;
+
+    public DetailPage(ServerService servers, ServerEntry server)
+    {
+        _servers = servers;
+        _server = server;
+        InitializeComponent();
+
+        _type = ServerCatalog.TypeOf(Directory);
+        Detail.Text = string.Format(Strings.DetailFormat, server.Version, _type);
+        ModsButton.Visibility = Visible(_type == ServerType.Fabric);
+
+        _copied = DispatcherQueue.CreateTimer();
+        _copied.Interval = TimeSpan.FromSeconds(2);
+        _copied.IsRepeating = false;
+        _copied.Tick += (_, _) => CopyIcon.Glyph = CopyGlyph;
+
+        _playersRefresh = DispatcherQueue.CreateTimer();
+        _playersRefresh.Interval = TimeSpan.FromSeconds(1);
+        _playersRefresh.Tick += (_, _) => PlayersPanel.Update(_servers, _server);
+    }
+
+    public string Title => _server.Name;
+
+    private string Directory => _servers.DirectoryOf(_server);
+
+    public void Show()
+    {
+        _servers.Changed += Refresh;
+        Refresh();
+        _playersRefresh.Start();
+    }
+
+    public void Hide()
+    {
+        _servers.Changed -= Refresh;
+        _playersRefresh.Stop();
+        Lines.ItemsSource = null;
+    }
+
+    private void Refresh()
+    {
+        var state = _servers.StateOf(_server);
+        var isBusy = state is ServerState.Starting or ServerState.Stopping;
+
+        Badge.State = state;
+        Busy.IsIndeterminate = isBusy;
+        Busy.Visibility = Visible(isBusy);
+        var isExternal = _servers.IsExternal(_server);
+
+        StartButton.Visibility = Visible(!_servers.IsAnyRunning);
+        StopButton.Visibility = Visible(state == ServerState.Running);
+        CopyButton.Visibility = Visible(state == ServerState.Running);
+        CommandBox.Visibility = Visible(_servers.IsOwn(_server));
+        ExternalNotice.Visibility = Visible(isExternal);
+
+        // La consola es del servidor encendido o del último que lo estuvo.
+        var lines = _servers.ConsoleOwner == _server && !isExternal ? _servers.Console : null;
+
+        if (!ReferenceEquals(Lines.ItemsSource, lines))
+            Lines.ItemsSource = lines;
+
+        PlayersPanel.Update(_servers, _server);
+    }
+
+    private static Visibility Visible(bool visible) => visible ? Visibility.Visible : Visibility.Collapsed;
+
+    #region Actions
+
+    private async void OnStartClick(object sender, RoutedEventArgs e)
+    {
+        if (_servers.Start(_server) is { } error)
+            await ShowErrorAsync(error);
+    }
+
+    private async void OnStopClick(object sender, RoutedEventArgs e)
+    {
+        if (await _servers.StopAsync(_server) is { } error)
+            await ShowErrorAsync(error);
+    }
+
+    private async Task ShowErrorAsync(string message) =>
+        await new ContentDialog
+        {
+            XamlRoot = XamlRoot,
+            RequestedTheme = ActualTheme,
+            Title = Strings.Error,
+            Content = message,
+            CloseButtonText = Strings.Ok
+        }.ShowAsync();
+
+    private void OnCopyClick(object sender, RoutedEventArgs e)
+    {
+        Shell.CopyAddress(Directory);
+        CopyIcon.Glyph = CopiedGlyph;
+        _copied.Stop();
+        _copied.Start();
+    }
+
+    private void OnFolderClick(object sender, RoutedEventArgs e) => Shell.OpenFolder(Directory);
+
+    private void OnModsClick(object sender, RoutedEventArgs e) => Shell.OpenFolder(Path.Combine(Directory, "mods"));
+
+    private void OnCommandKeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key != VirtualKey.Enter || string.IsNullOrWhiteSpace(CommandBox.Text))
+            return;
+
+        _servers.Send(CommandBox.Text);
+        CommandBox.Text = "";
+        e.Handled = true;
+    }
+
+    private void OnTabChanged(SelectorBar sender, SelectorBarSelectionChangedEventArgs args)
+    {
+        // La primera selección llega mientras se construye el XAML.
+        if (PlayersPanel is null)
+            return;
+
+        ConsolePanel.Visibility = Visible(sender.SelectedItem == ConsoleTab);
+        SettingsPanel.Visibility = Visible(sender.SelectedItem == SettingsTab);
+        PlayersPanel.Visibility = Visible(sender.SelectedItem == PlayersTab);
+
+        if (sender.SelectedItem == SettingsTab)
+            SettingsPanel.Load(Directory);
+    }
+
+    #endregion
+}

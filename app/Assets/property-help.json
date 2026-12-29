@@ -1,0 +1,852 @@
+{
+  "accepts-transfers": {
+    "en": {
+      "summary": "Allows players transferred from another server.",
+      "detail": "When disabled, incoming transfers are rejected and the player is disconnected."
+    },
+    "es": {
+      "summary": "Permite recibir jugadores transferidos desde otro servidor.",
+      "detail": "Si está desactivado, las transferencias entrantes se rechazan y el jugador se desconecta."
+    }
+  },
+  "allow-flight": {
+    "en": {
+      "summary": "Allows flying in survival mode through mods.",
+      "detail": "When disabled, a player who stays in the air for at least 5 seconds is kicked. It does not grant the ability to fly and has no effect in creative mode."
+    },
+    "es": {
+      "summary": "Permite volar en modo supervivencia mediante mods.",
+      "detail": "Si está desactivado, un jugador que permanezca en el aire al menos 5 segundos es expulsado. No otorga la capacidad de volar y no tiene efecto en modo creativo."
+    }
+  },
+  "allow-nether": {
+    "en": {
+      "summary": "Allows travel to the Nether.",
+      "detail": "Removed in version 1.21.9, where it became a game rule."
+    },
+    "es": {
+      "summary": "Permite viajar al Nether.",
+      "detail": "Propiedad eliminada en la versión 1.21.9, en la que pasó a ser una regla de juego."
+    }
+  },
+  "allowed-connection-ids": {
+    "en": {
+      "summary": "Restricts connections to a list of identifiers.",
+      "detail": "Comma-separated list. The identifier is the text before the first @ in the address used to connect. When empty, all connections are accepted."
+    },
+    "es": {
+      "summary": "Restringe las conexiones a una lista de identificadores.",
+      "detail": "Lista separada por comas. El identificador es el texto anterior a la primera @ de la dirección usada para conectarse. Vacía, se aceptan todas las conexiones."
+    }
+  },
+  "announce-player-achievements": {
+    "en": {
+      "summary": "Announces player achievements in chat.",
+      "detail": "Removed in version 1.12 and replaced by a game rule."
+    },
+    "es": {
+      "summary": "Anuncia en el chat los logros de los jugadores.",
+      "detail": "Propiedad eliminada en la versión 1.12 y sustituida por una regla de juego."
+    }
+  },
+  "broadcast-console-to-ops": {
+    "en": {
+      "summary": "Sends the output of console commands to operators.",
+      "detail": "Online operators receive in game the output of commands run from the server console."
+    },
+    "es": {
+      "summary": "Envía a los operadores el resultado de los comandos de consola.",
+      "detail": "Los operadores conectados reciben en el juego la salida de los comandos ejecutados desde la consola del servidor."
+    }
+  },
+  "broadcast-rcon-to-ops": {
+    "en": {
+      "summary": "Sends the output of RCON commands to operators.",
+      "detail": "Online operators receive in game the output of commands run through RCON."
+    },
+    "es": {
+      "summary": "Envía a los operadores el resultado de los comandos recibidos por RCON.",
+      "detail": "Los operadores conectados reciben en el juego la salida de los comandos ejecutados a través de RCON."
+    }
+  },
+  "bug-report-link": {
+    "en": {
+      "summary": "Web address for reporting server bugs.",
+      "detail": "Shown to players as a server link. When empty, no link is sent."
+    },
+    "es": {
+      "summary": "Dirección web para informar de errores del servidor.",
+      "detail": "Se muestra a los jugadores como enlace del servidor. Si está vacía, no se envía ningún enlace."
+    }
+  },
+  "chat-spam-threshold-seconds": {
+    "en": {
+      "summary": "Limit of consecutive messages before the player is kicked.",
+      "detail": "The value is roughly how many messages in a row cause a kick; the counter goes down by one message per second. Operators are exempt. 0 disables it."
+    },
+    "es": {
+      "summary": "Límite de mensajes seguidos antes de expulsar al jugador.",
+      "detail": "El valor indica aproximadamente cuántos mensajes consecutivos provocan la expulsión; el contador desciende a razón de un mensaje por segundo. Los operadores están exentos. Con 0 se desactiva."
+    }
+  },
+  "command-spam-threshold-seconds": {
+    "en": {
+      "summary": "Limit of consecutive commands before the player is kicked.",
+      "detail": "Works like the chat limit, with a separate counter for commands. Operators are exempt. 0 disables it."
+    },
+    "es": {
+      "summary": "Límite de comandos seguidos antes de expulsar al jugador.",
+      "detail": "Funciona como el límite de mensajes, con un contador independiente para los comandos. Los operadores están exentos. Con 0 se desactiva."
+    }
+  },
+  "difficulty": {
+    "en": {
+      "summary": "Difficulty of the world.",
+      "detail": "Values: peaceful, easy, normal or hard. Affects mob damage, hunger and poison. On peaceful there are no hostile mobs and health regenerates. It can also be changed with the /difficulty command."
+    },
+    "es": {
+      "summary": "Dificultad del mundo.",
+      "detail": "Valores: peaceful, easy, normal o hard. Afecta al daño de las criaturas, al hambre y al veneno. En peaceful no hay criaturas hostiles y la salud se regenera. También puede cambiarse con el comando /difficulty."
+    }
+  },
+  "enable-code-of-conduct": {
+    "en": {
+      "summary": "Shows a code of conduct to players.",
+      "detail": "The server reads the files in the codeofconduct subfolder, one per language (for example, en_us.txt), and shows the one matching the player's language; otherwise, en_us."
+    },
+    "es": {
+      "summary": "Muestra un código de conducta a los jugadores.",
+      "detail": "El servidor lee los ficheros de la subcarpeta codeofconduct, uno por idioma (por ejemplo, es_es.txt), y muestra el que corresponde al idioma del jugador; en su defecto, en_us."
+    }
+  },
+  "enable-command-block": {
+    "en": {
+      "summary": "Enables command blocks.",
+      "detail": "Removed in version 1.21.9, where it became a game rule."
+    },
+    "es": {
+      "summary": "Activa los bloques de comandos.",
+      "detail": "Propiedad eliminada en la versión 1.21.9, en la que pasó a ser una regla de juego."
+    }
+  },
+  "enable-jmx-monitoring": {
+    "en": {
+      "summary": "Publishes performance metrics through JMX.",
+      "detail": "Exposes tick times to Java monitoring tools. It also requires specific Java virtual machine startup options."
+    },
+    "es": {
+      "summary": "Publica métricas de rendimiento mediante JMX.",
+      "detail": "Expone el tiempo de los ticks para herramientas de monitorización de Java. Requiere además parámetros de arranque específicos de la máquina virtual de Java."
+    }
+  },
+  "enable-legacy-status": {
+    "en": {
+      "summary": "Answers status requests from old clients.",
+      "detail": "Controls the reply to the old server list request format. Only applies when enable-status is enabled."
+    },
+    "es": {
+      "summary": "Responde a las consultas de estado de clientes antiguos.",
+      "detail": "Controla la respuesta al formato antiguo de consulta de la lista de servidores. Solo se aplica si enable-status está activado."
+    }
+  },
+  "enable-query": {
+    "en": {
+      "summary": "Turns on the server information query protocol.",
+      "detail": "Lets external tools obtain server data through the GameSpy4 protocol, on the port set in query.port."
+    },
+    "es": {
+      "summary": "Activa el protocolo de consulta de información del servidor.",
+      "detail": "Permite que herramientas externas obtengan datos del servidor mediante el protocolo GameSpy4, en el puerto indicado en query.port."
+    }
+  },
+  "enable-rcon": {
+    "en": {
+      "summary": "Allows remote access to the server console.",
+      "detail": "RCON traffic is not encrypted, including the password, so it is not recommended over the internet. Requires rcon.password to be set."
+    },
+    "es": {
+      "summary": "Permite el acceso remoto a la consola del servidor.",
+      "detail": "La comunicación mediante RCON no está cifrada, incluida la contraseña, por lo que no se recomienda usarla a través de internet. Requiere definir rcon.password."
+    }
+  },
+  "enable-status": {
+    "en": {
+      "summary": "Shows the server as online in the server list.",
+      "detail": "When disabled, status requests are not answered and the server appears offline, although it still accepts connections."
+    },
+    "es": {
+      "summary": "Muestra el servidor como activo en la lista de servidores.",
+      "detail": "Si está desactivado, no responde a las consultas de estado y aparece como apagado, aunque sigue admitiendo conexiones."
+    }
+  },
+  "enforce-secure-profile": {
+    "en": {
+      "summary": "Requires a Mojang-signed public key to join.",
+      "detail": "When disabled, chat messages are not signed and cannot be reported."
+    },
+    "es": {
+      "summary": "Exige una clave pública firmada por Mojang para entrar.",
+      "detail": "Si está desactivado, los mensajes de chat no se firman y no pueden denunciarse."
+    }
+  },
+  "enforce-whitelist": {
+    "en": {
+      "summary": "Kicks players who are not on the whitelist when it is reloaded.",
+      "detail": "Requires white-list to be enabled. When disabled, connected players stay even if they are not on the list."
+    },
+    "es": {
+      "summary": "Expulsa a quienes no estén en la lista blanca al recargarla.",
+      "detail": "Requiere que white-list esté activado. Si está desactivado, los jugadores ya conectados permanecen aunque no figuren en la lista."
+    }
+  },
+  "entity-broadcast-range-percentage": {
+    "en": {
+      "summary": "Distance at which entities are sent to players.",
+      "detail": "Percentage of the usual distance, from 10 to 1000. Higher values make entities visible from further away and may increase lag."
+    },
+    "es": {
+      "summary": "Distancia a la que se envían las entidades a los jugadores.",
+      "detail": "Porcentaje sobre la distancia habitual, entre 10 y 1000. Los valores altos hacen visibles las entidades desde más lejos y pueden aumentar la latencia."
+    }
+  },
+  "force-gamemode": {
+    "en": {
+      "summary": "Applies the default game mode on every join.",
+      "detail": "When disabled, each player keeps the game mode they had when leaving."
+    },
+    "es": {
+      "summary": "Aplica el modo de juego predeterminado en cada conexión.",
+      "detail": "Si está desactivado, cada jugador conserva el modo de juego que tenía al desconectarse."
+    }
+  },
+  "function-permission-level": {
+    "en": {
+      "summary": "Permission level of datapack functions.",
+      "detail": "Value from 1 to 4. Level 2 enables gameplay commands; 3 adds player management commands; 4 enables all of them. The default is 2."
+    },
+    "es": {
+      "summary": "Nivel de permisos de las funciones de los datapacks.",
+      "detail": "Valor de 1 a 4. El nivel 2 habilita comandos de juego; el 3, además, los de gestión de jugadores; el 4, todos. El valor predeterminado es 2."
+    }
+  },
+  "gamemode": {
+    "en": {
+      "summary": "Default game mode.",
+      "detail": "survival is the standard mode; creative gives unlimited blocks, invulnerability and flight; adventure restricts breaking and placing blocks; spectator only allows watching."
+    },
+    "es": {
+      "summary": "Modo de juego predeterminado.",
+      "detail": "survival es el modo estándar; creative ofrece bloques ilimitados, invulnerabilidad y vuelo; adventure limita romper y colocar bloques; spectator permite observar sin interactuar."
+    }
+  },
+  "generate-structures": {
+    "en": {
+      "summary": "Generates structures, such as villages.",
+      "detail": "Only affects areas generated after the change. Dungeons are generated even when disabled."
+    },
+    "es": {
+      "summary": "Genera estructuras, como aldeas, en el mundo.",
+      "detail": "Solo afecta a las zonas que se generan a partir del cambio. Las mazmorras se generan aunque esté desactivado."
+    }
+  },
+  "generator-settings": {
+    "en": {
+      "summary": "Parameters to customise world generation.",
+      "detail": "JSON content. Its use depends on level-type; for example, it defines the layers of a flat world."
+    },
+    "es": {
+      "summary": "Parámetros para personalizar la generación del mundo.",
+      "detail": "Contenido en formato JSON. Su uso depende del valor de level-type; por ejemplo, permite definir las capas de un mundo plano."
+    }
+  },
+  "hardcore": {
+    "en": {
+      "summary": "Turns on hardcore mode.",
+      "detail": "Difficulty is locked to hard and players cannot respawn after dying: they become spectators."
+    },
+    "es": {
+      "summary": "Activa el modo extremo.",
+      "detail": "La dificultad queda fijada en difícil y no es posible reaparecer tras morir: el jugador pasa a ser espectador."
+    }
+  },
+  "hide-online-players": {
+    "en": {
+      "summary": "Hides the list of online players.",
+      "detail": "The list is left out of the status reply read by the server list."
+    },
+    "es": {
+      "summary": "Oculta la lista de jugadores conectados.",
+      "detail": "La lista no se incluye en la respuesta de estado que consulta la lista de servidores."
+    }
+  },
+  "initial-disabled-packs": {
+    "en": {
+      "summary": "Datapacks not enabled when the world is created.",
+      "detail": "Comma-separated list. Only applies when the world is created."
+    },
+    "es": {
+      "summary": "Datapacks que no se activan al crear el mundo.",
+      "detail": "Lista separada por comas. Solo se aplica en la creación del mundo."
+    }
+  },
+  "initial-enabled-packs": {
+    "en": {
+      "summary": "Datapacks enabled when the world is created.",
+      "detail": "Comma-separated list; the default is vanilla. Experimental feature packs must be listed explicitly. Only applies when the world is created."
+    },
+    "es": {
+      "summary": "Datapacks que se activan al crear el mundo.",
+      "detail": "Lista separada por comas; el valor predeterminado es vanilla. Los paquetes de funciones experimentales deben indicarse expresamente. Solo se aplica en la creación del mundo."
+    }
+  },
+  "key-rotation-period-seconds": {
+    "en": {
+      "summary": "Renewal period of the encryption keys.",
+      "detail": "Seconds after which the server renews the keys used in the connection key exchange. The default is 60."
+    },
+    "es": {
+      "summary": "Periodo de renovación de las claves de cifrado.",
+      "detail": "Segundos tras los que el servidor renueva las claves empleadas en el intercambio de claves de las conexiones. El valor predeterminado es 60."
+    }
+  },
+  "level-name": {
+    "en": {
+      "summary": "Name of the world and of its folder.",
+      "detail": "If the folder holds a valid world, it is loaded; otherwise a new one is generated there. Changing it does not delete the previous world."
+    },
+    "es": {
+      "summary": "Nombre del mundo y de su carpeta.",
+      "detail": "Si la carpeta contiene un mundo válido, se carga; en caso contrario, se genera uno nuevo en ella. El cambio no elimina el mundo anterior."
+    }
+  },
+  "level-seed": {
+    "en": {
+      "summary": "Seed used to generate the world.",
+      "detail": "When empty, a random seed is used. It applies when a new world is generated."
+    },
+    "es": {
+      "summary": "Semilla de generación del mundo.",
+      "detail": "Si está vacía, se usa una semilla aleatoria. Se aplica al generar un mundo nuevo."
+    }
+  },
+  "level-type": {
+    "en": {
+      "summary": "Type of world to generate.",
+      "detail": "Values: normal, flat, large_biomes, amplified (greater height) and single_biome_surface (a single biome), with the optional minecraft: prefix."
+    },
+    "es": {
+      "summary": "Tipo de mundo que se genera.",
+      "detail": "Valores: normal, flat (plano), large_biomes (biomas ampliados), amplified (mayor altura) y single_biome_surface (un único bioma), con el prefijo opcional minecraft:."
+    }
+  },
+  "log-ips": {
+    "en": {
+      "summary": "Records players' IP addresses.",
+      "detail": "Sets whether IP addresses appear in console and log file messages."
+    },
+    "es": {
+      "summary": "Registra las direcciones IP de los jugadores.",
+      "detail": "Determina si las IP aparecen en los mensajes de la consola y del fichero de registro."
+    }
+  },
+  "management-server-allowed-origins": {
+    "en": {
+      "summary": "Web origins accepted by the management protocol.",
+      "detail": "Comma-separated list of Origin header values accepted by the management server."
+    },
+    "es": {
+      "summary": "Orígenes web admitidos por el protocolo de gestión.",
+      "detail": "Lista separada por comas de valores de la cabecera Origin que el servidor de gestión acepta."
+    }
+  },
+  "management-server-enabled": {
+    "en": {
+      "summary": "Turns on the server management protocol.",
+      "detail": "Allows other applications to administer the server through the Minecraft Server Management Protocol."
+    },
+    "es": {
+      "summary": "Activa el protocolo de gestión del servidor.",
+      "detail": "Permite administrar el servidor desde otras aplicaciones mediante el Minecraft Server Management Protocol."
+    }
+  },
+  "management-server-host": {
+    "en": {
+      "summary": "Address the management protocol listens on.",
+      "detail": "The default, localhost, limits connections to this computer."
+    },
+    "es": {
+      "summary": "Dirección en la que escucha el protocolo de gestión.",
+      "detail": "El valor predeterminado, localhost, limita las conexiones al propio equipo."
+    }
+  },
+  "management-server-port": {
+    "en": {
+      "summary": "Port of the management protocol.",
+      "detail": "The default is 0."
+    },
+    "es": {
+      "summary": "Puerto del protocolo de gestión.",
+      "detail": "El valor predeterminado es 0."
+    }
+  },
+  "management-server-secret": {
+    "en": {
+      "summary": "Access key for the management protocol.",
+      "detail": "A 40-character alphanumeric string that clients must present to authenticate. Generated automatically when empty. It is confidential."
+    },
+    "es": {
+      "summary": "Clave de acceso al protocolo de gestión.",
+      "detail": "Cadena de 40 caracteres alfanuméricos que los clientes deben presentar para autenticarse. Se genera automáticamente si está vacía. Es un dato confidencial."
+    }
+  },
+  "management-server-tls-enabled": {
+    "en": {
+      "summary": "Encrypts the management protocol with TLS.",
+      "detail": "When enabled, a keystore is required; without it the server does not start."
+    },
+    "es": {
+      "summary": "Cifra el protocolo de gestión con TLS.",
+      "detail": "Con esta opción activada es obligatorio indicar un almacén de claves; sin él, el servidor no arranca."
+    }
+  },
+  "management-server-tls-keystore": {
+    "en": {
+      "summary": "Path of the TLS keystore.",
+      "detail": "File with the certificate used by the management protocol when TLS is enabled."
+    },
+    "es": {
+      "summary": "Ruta del almacén de claves para TLS.",
+      "detail": "Fichero con el certificado que utiliza el protocolo de gestión cuando TLS está activado."
+    }
+  },
+  "management-server-tls-keystore-password": {
+    "en": {
+      "summary": "Password of the keystore.",
+      "detail": "It can also be provided through the MINECRAFT_MANAGEMENT_TLS_KEYSTORE_PASSWORD environment variable or the management.tls.keystore.password Java option."
+    },
+    "es": {
+      "summary": "Contraseña del almacén de claves.",
+      "detail": "También puede proporcionarse mediante la variable de entorno MINECRAFT_MANAGEMENT_TLS_KEYSTORE_PASSWORD o el parámetro de Java management.tls.keystore.password."
+    }
+  },
+  "max-build-height": {
+    "en": {
+      "summary": "Maximum building height.",
+      "detail": "Removed in version 1.17."
+    },
+    "es": {
+      "summary": "Altura máxima de construcción.",
+      "detail": "Propiedad eliminada en la versión 1.17."
+    }
+  },
+  "max-chained-neighbor-updates": {
+    "en": {
+      "summary": "Limit of chained block neighbour updates.",
+      "detail": "Further updates are skipped once the limit is reached. A negative value disables it. The default is 1000000."
+    },
+    "es": {
+      "summary": "Límite de actualizaciones encadenadas entre bloques.",
+      "detail": "Superado el límite, se omiten las restantes. Un valor negativo lo desactiva. El valor predeterminado es 1000000."
+    }
+  },
+  "max-players": {
+    "en": {
+      "summary": "Maximum number of simultaneous players.",
+      "detail": "Some operators can join a full server, depending on their individual settings. The default is 20."
+    },
+    "es": {
+      "summary": "Número máximo de jugadores simultáneos.",
+      "detail": "Determinados operadores pueden entrar aunque el servidor esté completo, según su configuración individual. El valor predeterminado es 20."
+    }
+  },
+  "max-tick-time": {
+    "en": {
+      "summary": "Maximum tick duration before the server is stopped.",
+      "detail": "In milliseconds. When exceeded, the server is considered frozen and shuts down. -1 disables it. The default is 60000."
+    },
+    "es": {
+      "summary": "Duración máxima de un tick antes de detener el servidor.",
+      "detail": "Se expresa en milisegundos. Si se supera, el servidor se considera bloqueado y se cierra. Con -1 se desactiva. El valor predeterminado es 60000."
+    }
+  },
+  "max-world-size": {
+    "en": {
+      "summary": "Maximum radius of the world.",
+      "detail": "Distance in blocks from the centre to the world border, from 1 to 29999984."
+    },
+    "es": {
+      "summary": "Radio máximo del mundo.",
+      "detail": "Distancia en bloques desde el centro hasta el borde del mundo, entre 1 y 29999984."
+    }
+  },
+  "motd": {
+    "en": {
+      "summary": "Description message of the server.",
+      "detail": "Shown below the server name in the server list. Supports colour and formatting codes. Above 59 characters the list may report a communication error."
+    },
+    "es": {
+      "summary": "Mensaje descriptivo del servidor.",
+      "detail": "Aparece bajo el nombre del servidor en la lista de servidores. Admite códigos de color y formato. Por encima de 59 caracteres puede producirse un error de comunicación en la lista."
+    }
+  },
+  "network-compression-threshold": {
+    "en": {
+      "summary": "Size from which network packets are compressed.",
+      "detail": "In bytes. -1 disables compression and 0 compresses everything. The default is 256."
+    },
+    "es": {
+      "summary": "Tamaño a partir del cual se comprimen los paquetes de red.",
+      "detail": "Se expresa en bytes. Con -1 se desactiva la compresión y con 0 se comprime todo. El valor predeterminado es 256."
+    }
+  },
+  "online-mode": {
+    "en": {
+      "summary": "Verifies player accounts with Mojang.",
+      "detail": "When disabled, unverified accounts can connect, including impersonations. When enabled and Mojang services are unavailable, nobody can join."
+    },
+    "es": {
+      "summary": "Verifica las cuentas de los jugadores con Mojang.",
+      "detail": "Si está desactivado, pueden conectarse cuentas no verificadas, incluidas suplantaciones. Si está activado y los servicios de Mojang no están disponibles, no es posible entrar."
+    }
+  },
+  "op-permission-level": {
+    "en": {
+      "summary": "Permission level given to operators.",
+      "detail": "Level 1: bypass spawn protection. Level 2: gameplay commands and command blocks. Level 3: player management. Level 4: all commands, including server administration."
+    },
+    "es": {
+      "summary": "Nivel de permisos que reciben los operadores.",
+      "detail": "Nivel 1: omitir la protección del punto de aparición. Nivel 2: comandos de juego y bloques de comandos. Nivel 3: gestión de jugadores. Nivel 4: todos los comandos, incluida la administración del servidor."
+    }
+  },
+  "pause-when-empty-seconds": {
+    "en": {
+      "summary": "Time without players after which the server pauses.",
+      "detail": "In seconds. The server saves before pausing. 0 or a negative value disables it. The default is 60."
+    },
+    "es": {
+      "summary": "Tiempo sin jugadores tras el que se pausa el servidor.",
+      "detail": "Se expresa en segundos. Antes de pausarse, el servidor guarda la partida. Con 0 o un valor negativo no se pausa. El valor predeterminado es 60."
+    }
+  },
+  "player-idle-timeout": {
+    "en": {
+      "summary": "Idle minutes before a player is kicked.",
+      "detail": "With 0, players are never kicked for being idle."
+    },
+    "es": {
+      "summary": "Minutos de inactividad antes de expulsar a un jugador.",
+      "detail": "Con 0 no se expulsa por inactividad."
+    }
+  },
+  "prevent-proxy-connections": {
+    "en": {
+      "summary": "Blocks connections through proxies.",
+      "detail": "Kicks the player if the internet provider seen by the server differs from the one seen by Mojang's authentication service."
+    },
+    "es": {
+      "summary": "Bloquea conexiones a través de intermediarios.",
+      "detail": "Expulsa al jugador si el proveedor de internet que detecta el servidor difiere del que registra el servicio de autenticación de Mojang."
+    }
+  },
+  "previews-chat": {
+    "en": {
+      "summary": "Enables chat message previews.",
+      "detail": "Present only in version 1.19 and its early updates; removed in 1.19.3."
+    },
+    "es": {
+      "summary": "Activa la vista previa de los mensajes de chat.",
+      "detail": "Propiedad presente solo en la versión 1.19 y sus primeras revisiones; eliminada en la 1.19.3."
+    }
+  },
+  "pvp": {
+    "en": {
+      "summary": "Allows players to damage each other.",
+      "detail": "Removed in version 1.21.9, where it became a game rule."
+    },
+    "es": {
+      "summary": "Permite el daño entre jugadores.",
+      "detail": "Propiedad eliminada en la versión 1.21.9, en la que pasó a ser una regla de juego."
+    }
+  },
+  "query.port": {
+    "en": {
+      "summary": "Port of the query protocol.",
+      "detail": "UDP port used when enable-query is enabled."
+    },
+    "es": {
+      "summary": "Puerto del protocolo de consulta.",
+      "detail": "Puerto UDP utilizado cuando enable-query está activado."
+    }
+  },
+  "rate-limit": {
+    "en": {
+      "summary": "Maximum packets per second a player can send.",
+      "detail": "Exceeding it kicks the player. 0 means no limit."
+    },
+    "es": {
+      "summary": "Máximo de paquetes por segundo que puede enviar un jugador.",
+      "detail": "Al superarlo, el jugador es expulsado. Con 0 no hay límite."
+    }
+  },
+  "rcon.password": {
+    "en": {
+      "summary": "Password for RCON access.",
+      "detail": "When empty, RCON does not start even if enabled."
+    },
+    "es": {
+      "summary": "Contraseña de acceso por RCON.",
+      "detail": "Si está vacía, RCON no se inicia aunque esté activado."
+    }
+  },
+  "rcon.port": {
+    "en": {
+      "summary": "Port of RCON.",
+      "detail": "TCP port RCON listens on. The default is 25575."
+    },
+    "es": {
+      "summary": "Puerto de RCON.",
+      "detail": "Puerto TCP en el que escucha RCON. El valor predeterminado es 25575."
+    }
+  },
+  "region-file-compression": {
+    "en": {
+      "summary": "Compression algorithm of the world files.",
+      "detail": "Values: deflate, lz4 or none. Changing it does not recompress existing data automatically."
+    },
+    "es": {
+      "summary": "Algoritmo de compresión de los ficheros del mundo.",
+      "detail": "Valores: deflate, lz4 o none. Al cambiarlo, los datos ya guardados no se recomprimen automáticamente."
+    }
+  },
+  "require-resource-pack": {
+    "en": {
+      "summary": "Requires accepting the server resource pack.",
+      "detail": "Players who decline it are disconnected."
+    },
+    "es": {
+      "summary": "Exige aceptar el paquete de recursos del servidor.",
+      "detail": "Los jugadores que lo rechazan son desconectados."
+    }
+  },
+  "resource-pack": {
+    "en": {
+      "summary": "Download address of the resource pack.",
+      "detail": "Offered to the player on joining. Maximum size: 250 MiB. When empty, no pack is offered."
+    },
+    "es": {
+      "summary": "Dirección de descarga del paquete de recursos.",
+      "detail": "Se ofrece al jugador al conectarse. Tamaño máximo: 250 MiB. Si está vacía, no se ofrece ningún paquete."
+    }
+  },
+  "resource-pack-hash": {
+    "en": {
+      "summary": "Resource pack hash (deprecated).",
+      "detail": "Replaced by resource-pack-sha1. When both are set, it is ignored."
+    },
+    "es": {
+      "summary": "Huella del paquete de recursos (obsoleta).",
+      "detail": "Sustituida por resource-pack-sha1. Si ambas están definidas, se ignora."
+    }
+  },
+  "resource-pack-id": {
+    "en": {
+      "summary": "Identifier of the resource pack.",
+      "detail": "Optional UUID clients use to identify the pack. When omitted, the server assigns one automatically."
+    },
+    "es": {
+      "summary": "Identificador del paquete de recursos.",
+      "detail": "UUID opcional con el que los clientes identifican el paquete. Si se omite, el servidor asigna uno automáticamente."
+    }
+  },
+  "resource-pack-prompt": {
+    "en": {
+      "summary": "Message shown when the resource pack is requested.",
+      "detail": "Used when require-resource-pack is enabled. Accepts chat text component syntax; when empty, the default message is shown."
+    },
+    "es": {
+      "summary": "Mensaje mostrado al solicitar el paquete de recursos.",
+      "detail": "Se utiliza cuando require-resource-pack está activado. Admite el formato de componentes de texto del chat; vacío, se muestra el mensaje predeterminado."
+    }
+  },
+  "resource-pack-sha1": {
+    "en": {
+      "summary": "SHA-1 hash of the resource pack.",
+      "detail": "40 hexadecimal characters used to verify the download. Without it, clients only update the pack when its name changes."
+    },
+    "es": {
+      "summary": "Huella SHA-1 del paquete de recursos.",
+      "detail": "40 caracteres hexadecimales que permiten verificar la integridad de la descarga. Sin ella, los clientes solo actualizan el paquete si cambia su nombre."
+    }
+  },
+  "server-ip": {
+    "en": {
+      "summary": "IP address the server listens on.",
+      "detail": "When empty, it listens on all available addresses. Leaving it empty is recommended."
+    },
+    "es": {
+      "summary": "Dirección IP en la que escucha el servidor.",
+      "detail": "Si está vacía, escucha en todas las direcciones disponibles. Se recomienda dejarla vacía."
+    }
+  },
+  "server-port": {
+    "en": {
+      "summary": "Port the server listens on.",
+      "detail": "TCP port; the default is 25565. Connections from outside the local network require forwarding it on the router."
+    },
+    "es": {
+      "summary": "Puerto en el que escucha el servidor.",
+      "detail": "Puerto TCP; el predeterminado es 25565. Para admitir conexiones desde fuera de la red local debe redirigirse en el router."
+    }
+  },
+  "simulation-distance": {
+    "en": {
+      "summary": "Distance around each player in which the world stays active.",
+      "detail": "In chunks, from 3 to 32. Entities outside the radius are not updated. Lowering it reduces server load."
+    },
+    "es": {
+      "summary": "Distancia en la que el mundo permanece activo alrededor de cada jugador.",
+      "detail": "Se mide en chunks, entre 3 y 32. Las entidades situadas fuera de ese radio no se actualizan. Reducirla disminuye la carga del servidor."
+    }
+  },
+  "snooper-enabled": {
+    "en": {
+      "summary": "Sends usage data to Mojang.",
+      "detail": "Removed in version 1.18."
+    },
+    "es": {
+      "summary": "Envía datos de uso a Mojang.",
+      "detail": "Propiedad eliminada en la versión 1.18."
+    }
+  },
+  "spawn-animals": {
+    "en": {
+      "summary": "Allows animals to spawn.",
+      "detail": "Removed in version 1.21.2."
+    },
+    "es": {
+      "summary": "Permite la aparición de animales.",
+      "detail": "Propiedad eliminada en la versión 1.21.2."
+    }
+  },
+  "spawn-monsters": {
+    "en": {
+      "summary": "Allows monsters to spawn.",
+      "detail": "Removed in version 1.21.9, where it became a game rule."
+    },
+    "es": {
+      "summary": "Permite la aparición de monstruos.",
+      "detail": "Propiedad eliminada en la versión 1.21.9, en la que pasó a ser una regla de juego."
+    }
+  },
+  "spawn-npcs": {
+    "en": {
+      "summary": "Allows villagers to spawn.",
+      "detail": "Removed in version 1.21.2."
+    },
+    "es": {
+      "summary": "Permite la aparición de aldeanos.",
+      "detail": "Propiedad eliminada en la versión 1.21.2."
+    }
+  },
+  "spawn-protection": {
+    "en": {
+      "summary": "Protected area around the spawn point.",
+      "detail": "Defines a square with a side of 2x+1 blocks that only operators can modify. It does not apply with 0 or when there are no operators."
+    },
+    "es": {
+      "summary": "Zona protegida alrededor del punto de aparición.",
+      "detail": "Define un cuadrado de lado 2x+1 bloques que solo pueden modificar los operadores. Con 0, o si no hay operadores, no se aplica."
+    }
+  },
+  "status-contact-details": {
+    "en": {
+      "summary": "Contact information of the server.",
+      "detail": "Text included in the server status reply. When empty, it is not sent."
+    },
+    "es": {
+      "summary": "Información de contacto del servidor.",
+      "detail": "Texto que se incluye en la respuesta de estado del servidor. Si está vacío, no se envía."
+    }
+  },
+  "status-heartbeat-interval": {
+    "en": {
+      "summary": "Interval of management protocol heartbeats.",
+      "detail": "How often connected clients are told the server is still active. 0 disables it."
+    },
+    "es": {
+      "summary": "Intervalo de las señales de actividad del protocolo de gestión.",
+      "detail": "Frecuencia con la que se notifica a los clientes conectados que el servidor sigue activo. Con 0 se desactiva."
+    }
+  },
+  "sync-chunk-writes": {
+    "en": {
+      "summary": "Writes world data synchronously.",
+      "detail": "Enables synchronous chunk writes to disk."
+    },
+    "es": {
+      "summary": "Escribe los datos del mundo de forma síncrona.",
+      "detail": "Activa la escritura síncrona de los chunks en disco."
+    }
+  },
+  "text-filtering-config": {
+    "en": {
+      "summary": "Chat filtering configuration.",
+      "detail": "Mechanism used internally by Minecraft Realms, with no official public documentation. When empty, there is no filtering."
+    },
+    "es": {
+      "summary": "Configuración del filtrado de chat.",
+      "detail": "Mecanismo de uso interno en Minecraft Realms, sin documentación pública oficial. Vacío, no hay filtrado."
+    }
+  },
+  "text-filtering-version": {
+    "en": {
+      "summary": "Format version of the filtering configuration.",
+      "detail": "Accepted values: 0 and 1. Only applies together with text-filtering-config."
+    },
+    "es": {
+      "summary": "Versión del formato de la configuración de filtrado.",
+      "detail": "Valores admitidos: 0 y 1. Solo se aplica junto con text-filtering-config."
+    }
+  },
+  "texture-pack": {
+    "en": {
+      "summary": "Server texture pack (deprecated).",
+      "detail": "Used before version 1.6, when texture packs were replaced by resource packs."
+    },
+    "es": {
+      "summary": "Paquete de texturas del servidor (obsoleto).",
+      "detail": "Propiedad de versiones anteriores a la 1.6, en la que los paquetes de texturas se sustituyeron por paquetes de recursos."
+    }
+  },
+  "use-native-transport": {
+    "en": {
+      "summary": "Optimises packet sending and receiving on Linux.",
+      "detail": "It has no effect on other operating systems."
+    },
+    "es": {
+      "summary": "Optimiza el envío y la recepción de paquetes en Linux.",
+      "detail": "No tiene efecto en otros sistemas operativos."
+    }
+  },
+  "view-distance": {
+    "en": {
+      "summary": "View distance sent by the server.",
+      "detail": "Amount of world sent to each player, in chunks, from 3 to 32. Lowering it reduces load and network traffic."
+    },
+    "es": {
+      "summary": "Distancia de visión que envía el servidor.",
+      "detail": "Cantidad de mundo que se envía a cada jugador, en chunks, entre 3 y 32. Reducirla disminuye la carga y el tráfico de red."
+    }
+  },
+  "white-list": {
+    "en": {
+      "summary": "Limits access to authorised players.",
+      "detail": "Authorised players are listed in whitelist.json. Operators have access without being listed."
+    },
+    "es": {
+      "summary": "Limita el acceso a los jugadores autorizados.",
+      "detail": "Los jugadores autorizados figuran en whitelist.json. Los operadores tienen acceso sin necesidad de incluirlos."
+    }
+  }
+}

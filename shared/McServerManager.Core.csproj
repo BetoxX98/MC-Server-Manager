@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Lógica común a los scripts y a la aplicación de escritorio. No depende de ninguna interfaz:
+       aquí no se pregunta ni se pinta nada. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>McServerManager.Core</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Todos los textos. Strings.resx es el inglés (por defecto) y Strings.es.resx, el español.
+       La clase Strings se genera al compilar. -->
+  <ItemGroup>
+    <EmbeddedResource Update="Strings.resx"
+                      StronglyTypedLanguage="CSharp"
+                      StronglyTypedNamespace="McServerManager.Core"
+                      StronglyTypedClassName="Strings"
+                      StronglyTypedFileName="$(IntermediateOutputPath)Strings.Designer.cs"
+                      PublicClass="true" />
+  </ItemGroup>
+
+</Project>

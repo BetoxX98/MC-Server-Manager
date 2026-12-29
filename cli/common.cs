@@ -1,37 +1,9 @@
-// Código compartido por create-server.cs y start-server.cs. Se incluye con #:include,
-// por lo que solo puede declarar tipos (sin instrucciones de nivel superior).
+// Código de consola compartido por create-server.cs y start-server.cs: lectura de parámetros y
+// mensajes. Se incluye con #:include, por lo que solo puede declarar tipos (sin instrucciones de
+// nivel superior). La lógica que no depende de la consola vive en shared/.
 
-using System.Diagnostics;
-using System.Text;
+using McServerManager.Core;
 using Spectre.Console;
-
-#region Paths
-
-/// <summary>
-/// Único punto donde se definen las rutas que leen o escriben los scripts.
-/// Cada script puede añadir las suyas en otra parte de este record.
-/// </summary>
-partial record AppPaths(string Root)
-{
-    public string LogsDirectory => Path.Combine(Root, "logs");
-
-    public string ServersDirectory => Path.Combine(Root, "servers");
-
-    public static AppPaths FromScriptDirectory()
-    {
-        // En las apps basadas en fichero, AppContext.BaseDirectory apunta a la caché de
-        // compilación, no a la carpeta del script.
-        var root = AppContext.GetData("EntryPointFileDirectoryPath") as string
-                   ?? Directory.GetCurrentDirectory();
-
-        return new AppPaths(root);
-    }
-
-    // servers/<versión>/<nombre>/: el nombre solo tiene que ser único dentro de su versión.
-    public string ServerDirectory(string version, string name) => Path.Combine(ServersDirectory, version, name);
-}
-
-#endregion
 
 #region Command line
 
@@ -124,71 +96,33 @@ class CommandLine
 
 #endregion
 
-#region Logging
+#region Server selection
 
-enum LogLevel
+/// <summary>El servidor pedido por parámetro, en los scripts que actúan sobre uno ya creado.</summary>
+record ServerParameters(string? Version, string? Name, bool Unattended, bool Stop, IReadOnlyList<string> Errors)
 {
-    Info,
-    Error
-}
-
-/// <summary>Log de la sesión actual: un fichero distinto por cada ejecución de un script.</summary>
-static class SessionLog
-{
-    private static readonly Lock Sync = new();
-    private static StreamWriter? _writer;
-
-    /// <summary>Añade una línea al log, creando el fichero en la primera llamada.</summary>
-    public static void Write(LogLevel level, string message)
+    /// <param name="args">Los argumentos del script.</param>
+    /// <param name="servers">Los servidores entre los que se puede elegir.</param>
+    /// <param name="flags">Parámetros sin valor que admite el script, además de --unattended.</param>
+    public static ServerParameters Parse(string[] args, IReadOnlyList<ServerEntry> servers, params string[] flags)
     {
-        try
+        var line = CommandLine.Parse(args, options: ["--version", "--name"], flags: ["--unattended", .. flags]);
+
+        var version = line.Choice("--version", ServerCatalog.Versions(servers));
+
+        // Con una versión válida, el nombre se busca solo dentro de ella.
+        var name = line.Choice("--name", ServerCatalog.Names(servers, version));
+
+        if (line.Has("--unattended"))
         {
-            lock (Sync)
-            {
-                _writer ??= CreateWriter();
-                _writer.WriteLine($"{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff} [{level.ToString().ToUpperInvariant()}] {message}");
-            }
+            if (line.Value("--version") is null)
+                line.Errors.Add("--version is required with --unattended.");
+
+            if (line.Value("--name") is null)
+                line.Errors.Add("--name is required with --unattended.");
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            // Un fallo al loguear no debe interrumpir la ejecución ni ocultar el error original.
-            Console.Error.WriteLine($"Could not write to the log: {ex.Message}");
-        }
-    }
 
-    private static StreamWriter CreateWriter()
-    {
-        var directory = AppPaths.FromScriptDirectory().LogsDirectory;
-        Directory.CreateDirectory(directory);
-
-        // El id de proceso evita colisiones entre instancias lanzadas en el mismo instante.
-        var fileName = $"session_{DateTime.Now:yyyy-MM-dd_HH-mm-ss-fff}_{Environment.ProcessId}.log";
-        var stream = new FileStream(Path.Combine(directory, fileName), FileMode.CreateNew, FileAccess.Write, FileShare.Read);
-
-        // AutoFlush: cada línea llega a disco aunque el proceso termine de forma abrupta.
-        return new StreamWriter(stream, Encoding.UTF8) { AutoFlush = true };
-    }
-}
-
-#endregion
-
-#region Server launch
-
-static class ServerLauncher
-{
-    public const string StartScript = "start.bat";
-
-    /// <summary>Arranca el servidor en una ventana nueva, donde se pueden escribir sus comandos.</summary>
-    public static void Start(string directory)
-    {
-        Process.Start(new ProcessStartInfo
-        {
-            FileName = Path.Combine(directory, StartScript),
-            WorkingDirectory = directory,
-            UseShellExecute = true
-        });
-
-        SessionLog.Write(LogLevel.Info, $"Server started from '{directory}'.");
+        return new ServerParameters(version, name, line.Has("--unattended"), line.Has("--stop"), line.Errors);
     }
 }
 
@@ -198,6 +132,29 @@ static class ServerLauncher
 
 static partial class ConsoleUi
 {
+    private const int ServersPerPage = 15;
+
+    /// <summary>Pregunta lo que no haya llegado por parámetro: primero la versión y luego el servidor.</summary>
+    public static (string Version, string Name) ResolveServer(
+        ServerParameters parameters, IReadOnlyList<ServerEntry> servers, string action)
+    {
+        var version = parameters.Version
+                      ?? AskFromList("Which [green]Minecraft version[/]?", ServerCatalog.Versions(servers, parameters.Name));
+        var name = parameters.Name
+                   ?? AskFromList($"Which [green]server[/] do you want to {action}?", ServerCatalog.Names(servers, version));
+
+        return (version, name);
+    }
+
+    private static string AskFromList(string title, IReadOnlyList<string> items) =>
+        AnsiConsole.Prompt(
+            new SelectionPrompt<string>()
+                .Title(title)
+                .PageSize(ServersPerPage)
+                .EnableSearch()
+                .UseConverter(item => Markup.Escape(item))
+                .AddChoices(items));
+
     public static void ShowHeader()
     {
         AnsiConsole.Write(new FigletText("MC Server").Color(Color.Green));

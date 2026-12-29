@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>MC Server Manager</value></data>
+  <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="On" xml:space="preserve"><value>On</value></data>
+  <data name="Off" xml:space="preserve"><value>Off</value></data>
+  <data name="Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="No" xml:space="preserve"><value>No</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="TabSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="TabConsole" xml:space="preserve"><value>Console</value></data>
+  <data name="TabPlayers" xml:space="preserve"><value>Players</value></data>
+  <data name="MyServers" xml:space="preserve"><value>My servers</value></data>
+  <data name="NoServers" xml:space="preserve"><value>There are no servers yet.</value></data>
+  <data name="CreateServer" xml:space="preserve"><value>Create server</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="CopyAddress" xml:space="preserve"><value>Copy address</value></data>
+  <data name="Address" xml:space="preserve"><value>Address</value></data>
+  <data name="ModsFolder" xml:space="preserve"><value>Mods folder</value></data>
+  <data name="Mods" xml:space="preserve"><value>Mods</value></data>
+  <data name="Command" xml:space="preserve"><value>Command</value></data>
+  <data name="CommandHint" xml:space="preserve"><value>Type a command and press Enter</value></data>
+  <data name="DeleteTitle" xml:space="preserve"><value>Delete {0}?</value></data>
+  <data name="DeleteMessage" xml:space="preserve"><value>The server folder and its world will be permanently deleted.</value></data>
+  <data name="StatusRunning" xml:space="preserve"><value>Running</value></data>
+  <data name="StatusStarting" xml:space="preserve"><value>Starting</value></data>
+  <data name="StatusStopped" xml:space="preserve"><value>Stopped</value></data>
+  <data name="StartAServer" xml:space="preserve"><value>Start a server</value></data>
+  <data name="ActiveServer" xml:space="preserve"><value>Active server</value></data>
+  <data name="StepBasic" xml:space="preserve"><value>Basic</value></data>
+  <data name="StepServer" xml:space="preserve"><value>Server</value></data>
+  <data name="StepWorld" xml:space="preserve"><value>World</value></data>
+  <data name="StepReview" xml:space="preserve"><value>Review</value></data>
+  <data name="MinecraftVersion" xml:space="preserve"><value>Minecraft version</value></data>
+  <data name="Version" xml:space="preserve"><value>Version</value></data>
+  <data name="ServerName" xml:space="preserve"><value>Server name</value></data>
+  <data name="ServerType" xml:space="preserve"><value>Server type</value></data>
+  <data name="Modpack" xml:space="preserve"><value>Modpack</value></data>
+  <data name="ModpackNone" xml:space="preserve"><value>None</value></data>
+  <data name="ModpacksFolder" xml:space="preserve"><value>Open modpacks folder</value></data>
+  <data name="NoModpacks" xml:space="preserve"><value>No .mrpack files for this version yet</value></data>
+  <data name="Ram" xml:space="preserve"><value>RAM</value></data>
+  <data name="RamInGb" xml:space="preserve"><value>RAM in GB</value></data>
+  <data name="RamValue" xml:space="preserve"><value>{0} GB</value></data>
+  <data name="Port" xml:space="preserve"><value>Port</value></data>
+  <data name="MaxPlayers" xml:space="preserve"><value>Max players</value></data>
+  <data name="OnlineMode" xml:space="preserve"><value>Online mode</value></data>
+  <data name="OnlineModeHint" xml:space="preserve"><value>Only official accounts can join</value></data>
+  <data name="GameMode" xml:space="preserve"><value>Game mode</value></data>
+  <data name="Difficulty" xml:space="preserve"><value>Difficulty</value></data>
+  <data name="GameModeSurvival" xml:space="preserve"><value>Survival</value></data>
+  <data name="GameModeCreative" xml:space="preserve"><value>Creative</value></data>
+  <data name="GameModeAdventure" xml:space="preserve"><value>Adventure</value></data>
+  <data name="GameModeSpectator" xml:space="preserve"><value>Spectator</value></data>
+  <data name="DifficultyPeaceful" xml:space="preserve"><value>Peaceful</value></data>
+  <data name="DifficultyEasy" xml:space="preserve"><value>Easy</value></data>
+  <data name="DifficultyNormal" xml:space="preserve"><value>Normal</value></data>
+  <data name="DifficultyHard" xml:space="preserve"><value>Hard</value></data>
+  <data name="AcceptEula" xml:space="preserve"><value>I accept the Minecraft EULA</value></data>
+  <data name="ReadEula" xml:space="preserve"><value>Read the EULA</value></data>
+  <data name="StartWhenReady" xml:space="preserve"><value>Start the server when it is ready</value></data>
+  <data name="ExtractingJava" xml:space="preserve"><value>Extracting Java...</value></data>
+  <data name="AlreadyDownloaded" xml:space="preserve"><value>{0} (already downloaded)</value></data>
+  <data name="ServerReady" xml:space="preserve"><value>Server ready: {0}</value></data>
+  <data name="JavaLabel" xml:space="preserve"><value>Java {0}</value></data>
+  <data name="DetailFormat" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ListSeparator" xml:space="preserve"><value> · </value></data>
+  <data name="CantExitTitle" xml:space="preserve"><value>You can't exit yet</value></data>
+  <data name="CantExitCreating" xml:space="preserve"><value>A server is being created. Wait until it finishes.</value></data>
+  <data name="StillRunningTitle" xml:space="preserve"><value>A server is still running</value></data>
+  <data name="StillRunningMessage" xml:space="preserve"><value>{0} has not been stopped. Do you want to stop it and exit?</value></data>
+  <data name="StopAndExit" xml:space="preserve"><value>Stop and exit</value></data>
+  <data name="NoPlayers" xml:space="preserve"><value>No players connected.</value></data>
+  <data name="PlayerOnline" xml:space="preserve"><value>Online</value></data>
+  <data name="PlayerOffline" xml:space="preserve"><value>Offline</value></data>
+  <data name="PlayerBanned" xml:space="preserve"><value>Banned</value></data>
+  <data name="PlayerOperator" xml:space="preserve"><value>Operator</value></data>
+  <data name="Kick" xml:space="preserve"><value>Kick</value></data>
+  <data name="Ban" xml:space="preserve"><value>Ban</value></data>
+  <data name="Unban" xml:space="preserve"><value>Unban</value></data>
+  <data name="MakeOperator" xml:space="preserve"><value>Make operator</value></data>
+  <data name="RemoveOperator" xml:space="preserve"><value>Remove operator</value></data>
+  <data name="FilterByName" xml:space="preserve"><value>Filter by name</value></data>
+  <data name="Category" xml:space="preserve"><value>Category</value></data>
+  <data name="AllCategories" xml:space="preserve"><value>All categories</value></data>
+  <data name="CategoryGeneral" xml:space="preserve"><value>General</value></data>
+  <data name="CategoryGameplay" xml:space="preserve"><value>Gameplay</value></data>
+  <data name="CategoryWorld" xml:space="preserve"><value>World</value></data>
+  <data name="CategoryPerformance" xml:space="preserve"><value>Performance</value></data>
+  <data name="CategoryNetwork" xml:space="preserve"><value>Network</value></data>
+  <data name="CategoryRemoteAccess" xml:space="preserve"><value>Remote access</value></data>
+  <data name="CategoryResourcePack" xml:space="preserve"><value>Resource pack</value></data>
+  <data name="CategoryOther" xml:space="preserve"><value>Other</value></data>
+  <data name="ServersFolder" xml:space="preserve"><value>Servers folder</value></data>
+  <data name="Change" xml:space="preserve"><value>Change…</value></data>
+  <data name="Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="ThemeWindows" xml:space="preserve"><value>Windows</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="StartWithWindows" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="StartWithWindowsHint" xml:space="preserve"><value>Open in the tray when you sign in</value></data>
+  <data name="InvalidFolderName" xml:space="preserve"><value>That is not a valid folder name.</value></data>
+  <data name="ServerExists" xml:space="preserve"><value>A {0} server with that name already exists.</value></data>
+  <data name="NoVersions" xml:space="preserve"><value>No versions found in '{0}'.</value></data>
+  <data name="CatalogNotFound" xml:space="preserve"><value>versions.json was not found above the application folder.</value></data>
+  <data name="CorruptDownload" xml:space="preserve"><value>Corrupt download: '{0}' does not match its SHA-1.</value></data>
+  <data name="JavaNotFound" xml:space="preserve"><value>java.exe not found in '{0}'.</value></data>
+  <data name="NoJavaCommand" xml:space="preserve"><value>No Java command found in '{0}'.</value></data>
+  <data name="ModpackNoIndex" xml:space="preserve"><value>'{0}' has no {1}.</value></data>
+  <data name="ModpackEmptyIndex" xml:space="preserve"><value>'{0}' has an empty index.</value></data>
+  <data name="ModpackInvalidIndex" xml:space="preserve"><value>'{0}' has an invalid index.</value></data>
+  <data name="ModpackUnsafePath" xml:space="preserve"><value>The modpack contains an unsafe path: '{0}'.</value></data>
+  <data name="LogAlreadyDownloaded" xml:space="preserve"><value>{0}: already downloaded at '{1}'.</value></data>
+  <data name="LogDownloading" xml:space="preserve"><value>{0}: downloading from {1}</value></data>
+  <data name="LogSaved" xml:space="preserve"><value>{0}: saved to '{1}'.</value></data>
+  <data name="LogExtracting" xml:space="preserve"><value>Extracting '{0}'.</value></data>
+  <data name="LogModpackInstalled" xml:space="preserve"><value>Modpack '{0}' installed.</value></data>
+  <data name="LogServerCreated" xml:space="preserve"><value>Server created at '{0}'.</value></data>
+  <data name="LogServerStarted" xml:space="preserve"><value>Server started from '{0}'.</value></data>
+  <data name="LogServerExited" xml:space="preserve"><value>Server at '{0}' exited with code {1}.</value></data>
+  <data name="LogServerDeleted" xml:space="preserve"><value>Server deleted: '{0}'.</value></data>
+  <data name="LogServerRequested" xml:space="preserve"><value>Server '{0}': {1} {2}. {3}</value></data>
+  <data name="LogWriteFailed" xml:space="preserve"><value>Could not write to the log: {0}</value></data>
+  <data name="LogNoSkin" xml:space="preserve"><value>No skin for '{0}': {1}</value></data>
+  <data name="LogListUnreadable" xml:space="preserve"><value>Could not read the {0} list: {1}</value></data>
+  <data name="LogApplicationStarted" xml:space="preserve"><value>Application started.</value></data>
+  <data name="LogUnhandled" xml:space="preserve"><value>Unhandled exception: {0}</value></data>
+  <data name="ExpandSection" xml:space="preserve"><value>Expand section</value></data>
+  <data name="CollapseSection" xml:space="preserve"><value>Collapse section</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="LanguageWindows" xml:space="preserve"><value>Windows</value></data>
+  <data name="LanguageEnglish" xml:space="preserve"><value>English</value></data>
+  <data name="LanguageSpanish" xml:space="preserve"><value>Español</value></data>
+  <data name="TrayIcon" xml:space="preserve"><value>Tray icon</value></data>
+  <data name="TrayIconHint" xml:space="preserve"><value>Also keeps the app running in the background when you close the window</value></data>
+  <data name="StartWithWindowsWindowHint" xml:space="preserve"><value>Open the window when you sign in</value></data>
+  <data name="WhatIsItFor" xml:space="preserve"><value>What is it for?</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="ServerIsRunning" xml:space="preserve"><value>The server is running.</value></data>
+  <data name="CouldNotStop" xml:space="preserve"><value>The server could not be stopped: {0}</value></data>
+  <data name="StopTimedOut" xml:space="preserve"><value>it did not finish in time.</value></data>
+  <data name="LogStopRequested" xml:space="preserve"><value>Stop requested for the server at '{0}'.</value></data>
+  <data name="ExternalConsole" xml:space="preserve"><value>This server was started outside the application. Its console is in its own window.</value></data>
+  <data name="StatusStopping" xml:space="preserve"><value>Stopping</value></data>
+</root>

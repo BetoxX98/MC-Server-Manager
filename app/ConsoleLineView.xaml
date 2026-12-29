@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="McServerManager.App.ConsoleLineView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Un tramo por color: así los colores siguen al tema. Solo se rellenan los que tocan. -->
+    <TextBlock TextWrapping="Wrap" FontFamily="Consolas" FontSize="12" IsTextSelectionEnabled="True">
+        <Run x:Name="Time" Foreground="{ThemeResource TextFillColorTertiaryBrush}" /><Run x:Name="InfoTag" Foreground="{ThemeResource StatusRunningBrush}" /><Run x:Name="WarningTag" Foreground="{ThemeResource StatusStartingBrush}" /><Run x:Name="ErrorTag" Foreground="{ThemeResource StatusErrorBrush}" /><Run x:Name="Normal" Foreground="{ThemeResource TextFillColorPrimaryBrush}" /><Run x:Name="Warning" Foreground="{ThemeResource StatusStartingBrush}" /><Run x:Name="Error" Foreground="{ThemeResource StatusErrorBrush}" /><Run x:Name="Ready" FontWeight="Bold" Foreground="{ThemeResource StatusRunningBrush}" /><Run x:Name="Player" Foreground="{ThemeResource StatusInfoBrush}" /><Run x:Name="Detail" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+    </TextBlock>
+</UserControl>

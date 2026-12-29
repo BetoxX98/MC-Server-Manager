@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="McServerManager.App.StatusBadge"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:res="using:McServerManager.Core"
+    xmlns:local="using:McServerManager.App"
+    xmlns:pages="using:McServerManager.App.Pages"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls">
+    <!-- El estado se da con color y con texto. -->
+    <Grid>
+        <StackPanel x:Name="Running" Orientation="Horizontal" Spacing="6">
+            <Ellipse Width="8" Height="8" Fill="{ThemeResource StatusRunningBrush}" />
+            <TextBlock Text="{x:Bind res:Strings.StatusRunning}" Style="{StaticResource CaptionTextBlockStyle}" />
+        </StackPanel>
+        <StackPanel x:Name="Starting" Orientation="Horizontal" Spacing="6">
+            <Ellipse Width="8" Height="8" Fill="{ThemeResource StatusStartingBrush}" />
+            <TextBlock Text="{x:Bind res:Strings.StatusStarting}" Style="{StaticResource CaptionTextBlockStyle}" />
+        </StackPanel>
+        <StackPanel x:Name="Stopping" Orientation="Horizontal" Spacing="6">
+            <Ellipse Width="8" Height="8" Fill="{ThemeResource StatusStartingBrush}" />
+            <TextBlock Text="{x:Bind res:Strings.StatusStopping}" Style="{StaticResource CaptionTextBlockStyle}" />
+        </StackPanel>
+        <StackPanel x:Name="Stopped" Orientation="Horizontal" Spacing="6">
+            <Ellipse Width="8" Height="8" Fill="{ThemeResource StatusStoppedBrush}" />
+            <TextBlock Text="{x:Bind res:Strings.StatusStopped}" Style="{StaticResource CaptionTextBlockStyle}" />
+        </StackPanel>
+    </Grid>
+</UserControl>

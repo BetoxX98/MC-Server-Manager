@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="McServerManager.App.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:res="using:McServerManager.Core"
+    xmlns:local="using:McServerManager.App"
+    xmlns:pages="using:McServerManager.App.Pages"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls">
+    <ScrollViewer>
+        <StackPanel Margin="40,0,40,24" MaxWidth="560" Spacing="3">
+            <toolkit:SettingsCard x:Name="FolderCard" Header="{x:Bind res:Strings.ServersFolder}">
+                <toolkit:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE838;" />
+                </toolkit:SettingsCard.HeaderIcon>
+                <Button x:Name="FolderButton" Content="{x:Bind res:Strings.Change}" Click="OnFolderClick" />
+            </toolkit:SettingsCard>
+
+            <toolkit:SettingsCard Header="{x:Bind res:Strings.Theme}">
+                <toolkit:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE771;" />
+                </toolkit:SettingsCard.HeaderIcon>
+                <ComboBox x:Name="ThemeBox" MinWidth="130" SelectionChanged="OnThemeChanged" AutomationProperties.Name="{x:Bind res:Strings.Theme}" />
+            </toolkit:SettingsCard>
+
+            <toolkit:SettingsCard x:Name="LanguageCard" Header="{x:Bind res:Strings.Language}">
+                <toolkit:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE774;" />
+                </toolkit:SettingsCard.HeaderIcon>
+                <ComboBox x:Name="LanguageBox" MinWidth="130" SelectionChanged="OnLanguageChanged" AutomationProperties.Name="{x:Bind res:Strings.Language}" />
+            </toolkit:SettingsCard>
+
+            <toolkit:SettingsCard Header="{x:Bind res:Strings.TrayIcon}" Description="{x:Bind res:Strings.TrayIconHint}">
+                <toolkit:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE75B;" />
+                </toolkit:SettingsCard.HeaderIcon>
+                <ToggleSwitch x:Name="TraySwitch" MinWidth="0" OnContent="{x:Bind res:Strings.On}" OffContent="{x:Bind res:Strings.Off}" Toggled="OnTrayToggled"
+                              AutomationProperties.Name="{x:Bind res:Strings.TrayIcon}" />
+            </toolkit:SettingsCard>
+
+            <toolkit:SettingsCard x:Name="StartupCard" Header="{x:Bind res:Strings.StartWithWindows}">
+                <toolkit:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE7E8;" />
+                </toolkit:SettingsCard.HeaderIcon>
+                <ToggleSwitch x:Name="StartupSwitch" MinWidth="0" OnContent="{x:Bind res:Strings.On}" OffContent="{x:Bind res:Strings.Off}" Toggled="OnStartupToggled"
+                              AutomationProperties.Name="{x:Bind res:Strings.StartWithWindows}" />
+            </toolkit:SettingsCard>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
