@@ -25,15 +25,17 @@ internal sealed partial class MainView : UserControl
 {
     private readonly SettingsService _settings;
     private readonly ServerService _servers;
+    private readonly TunnelService _tunnels;
     private readonly nint _window;
     private IPage? _current;
     private CreatePage? _create;
     private bool _showingDialog;
 
-    public MainView(SettingsService settings, ServerService servers, nint window)
+    public MainView(SettingsService settings, ServerService servers, TunnelService tunnels, nint window)
     {
         _settings = settings;
         _servers = servers;
+        _tunnels = tunnels;
         _window = window;
         InitializeComponent();
         ShowServers();
@@ -68,7 +70,14 @@ internal sealed partial class MainView : UserControl
         Navigate(_create, forward: true);
     }
 
-    public void ShowSettings() => Navigate(new SettingsPage(_settings, _servers, _window), forward: true);
+    public void ShowSettings() => ShowSettings(forward: true);
+
+    private void ShowSettings(bool forward)
+    {
+        var page = new SettingsPage(_settings, _servers, _window);
+        page.OnlineRequested += () => Navigate(new OnlinePage(_servers.Paths, _tunnels), forward: true);
+        Navigate(page, forward);
+    }
 
     public void ShowDetail(ServerEntry server) => Navigate(new DetailPage(_servers, server), forward: true);
 
@@ -94,13 +103,22 @@ internal sealed partial class MainView : UserControl
         ViewTransition.SlideIn(PageContent, forward);
     }
 
-    private void OnBackClick(object sender, RoutedEventArgs e) => ShowServers();
+    private void OnBackClick(object sender, RoutedEventArgs e) => GoBack();
+
+    // La configuración online cuelga de los ajustes; el resto, de la lista de servidores.
+    private void GoBack()
+    {
+        if (_current is OnlinePage)
+            ShowSettings(forward: false);
+        else
+            ShowServers();
+    }
 
     private void OnBackKey(KeyboardAccelerator sender, KeyboardAcceleratorInvokedEventArgs args)
     {
         if (_current is not ServersPage && !_showingDialog)
         {
-            ShowServers();
+            GoBack();
             args.Handled = true;
         }
     }

@@ -24,7 +24,8 @@ public class Downloader(HttpClient http)
 
     /// <summary>Descarga el fichero solo si todavía no existe en disco.</summary>
     public async Task EnsureFileAsync(
-        Uri url, string destination, string label, IDownloadProgress progress, string? expectedSha1 = null)
+        Uri url, string destination, string label, IDownloadProgress progress,
+        string? expectedSha1 = null, string? expectedSha256 = null)
     {
         if (File.Exists(destination))
         {
@@ -35,11 +36,12 @@ public class Downloader(HttpClient http)
 
         SessionLog.Write(LogLevel.Info, string.Format(Strings.LogDownloading, label, url));
         Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
-        await DownloadAsync(url, destination, progress, expectedSha1);
+        await DownloadAsync(url, destination, progress, expectedSha1, expectedSha256);
         SessionLog.Write(LogLevel.Info, string.Format(Strings.LogSaved, label, destination));
     }
 
-    private async Task DownloadAsync(Uri url, string destination, IDownloadProgress progress, string? expectedSha1)
+    private async Task DownloadAsync(
+        Uri url, string destination, IDownloadProgress progress, string? expectedSha1, string? expectedSha256)
     {
         // ResponseHeadersRead evita cargar el fichero entero en memoria antes de escribirlo.
         using var response = await http.GetAsync(url, HttpCompletionOption.ResponseHeadersRead);
@@ -58,16 +60,19 @@ public class Downloader(HttpClient http)
         }
 
         if (expectedSha1 is not null)
-            VerifySha1(partialFile, expectedSha1);
+            Verify(partialFile, SHA1.HashData, expectedSha1);
+
+        if (expectedSha256 is not null)
+            Verify(partialFile, SHA256.HashData, expectedSha256);
 
         File.Move(partialFile, destination, overwrite: true);
     }
 
-    private static void VerifySha1(string file, string expectedSha1)
+    private static void Verify(string file, Func<Stream, byte[]> hash, string expected)
     {
         using (var stream = File.OpenRead(file))
         {
-            if (Convert.ToHexString(SHA1.HashData(stream)).Equals(expectedSha1, StringComparison.OrdinalIgnoreCase))
+            if (Convert.ToHexString(hash(stream)).Equals(expected, StringComparison.OrdinalIgnoreCase))
                 return;
         }
 

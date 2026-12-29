@@ -96,6 +96,47 @@ class CommandLine
 
 #endregion
 
+#region Downloads
+
+/// <summary>Muestra el avance de una descarga como una barra de Spectre.</summary>
+class TaskProgress(ProgressContext progress, string label) : IDownloadProgress
+{
+    private readonly ProgressTask _task = progress.AddTask(Markup.Escape(label));
+
+    public void AlreadyDownloaded()
+    {
+        _task.Description = Markup.Escape($"{label} (already downloaded)");
+        _task.Value = _task.MaxValue;
+    }
+
+    public void Started(long? totalBytes)
+    {
+        // Sin tamaño conocido no se puede calcular el porcentaje.
+        if (totalBytes is { } length)
+            _task.MaxValue = length;
+        else
+            _task.IsIndeterminate = true;
+    }
+
+    public void Advanced(int bytes) => _task.Increment(bytes);
+}
+
+static partial class ConsoleUi
+{
+    public static Task RunWithProgressAsync(Func<ProgressContext, Task> work) =>
+        AnsiConsole.Progress()
+            .Columns(
+                new TaskDescriptionColumn(),
+                new ProgressBarColumn(),
+                new PercentageColumn(),
+                new DownloadedColumn(),
+                new TransferSpeedColumn(),
+                new SpinnerColumn())
+            .StartAsync(work);
+}
+
+#endregion
+
 #region Server selection
 
 /// <summary>El servidor pedido por parámetro, en los scripts que actúan sobre uno ya creado.</summary>

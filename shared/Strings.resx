@@ -157,4 +157,33 @@
   <data name="LogStopRequested" xml:space="preserve"><value>Stop requested for the server at '{0}'.</value></data>
   <data name="ExternalConsole" xml:space="preserve"><value>This server was started outside the application. Its console is in its own window.</value></data>
   <data name="StatusStopping" xml:space="preserve"><value>Stopping</value></data>
+  <data name="Online" xml:space="preserve"><value>Online</value></data>
+  <data name="OnlineHint" xml:space="preserve"><value>Connections from outside the local network.</value></data>
+  <data name="OnlineWarning" xml:space="preserve"><value>Bore does not encrypt the traffic, and anyone with the public address can try to connect.</value></data>
+  <data name="BoreNotInstalled" xml:space="preserve"><value>Bore is not installed</value></data>
+  <data name="BoreInstallHint" xml:space="preserve"><value>A third-party tool. It is downloaded into the application folder, like Java.</value></data>
+  <data name="Install" xml:space="preserve"><value>Install</value></data>
+  <data name="Connections" xml:space="preserve"><value>Connections</value></data>
+  <data name="NoConnections" xml:space="preserve"><value>There are no connections.</value></data>
+  <data name="LocalPort" xml:space="preserve"><value>Local port</value></data>
+  <data name="PublicPort" xml:space="preserve"><value>Public port</value></data>
+  <data name="RandomPort" xml:space="preserve"><value>Random</value></data>
+  <data name="Add" xml:space="preserve"><value>Add</value></data>
+  <data name="LocalPortFormat" xml:space="preserve"><value>Local port {0}</value></data>
+  <data name="OnlineIntroBefore" xml:space="preserve"><value>Lets people outside the local network connect to the server. The application integrates </value></data>
+  <data name="OnlineIntroAfter" xml:space="preserve"><value>, which opens a TCP tunnel through a public server without opening ports on the router.</value></data>
+  <data name="OnlineAlternatives" xml:space="preserve"><value>It is also possible to open the port on the router or use another system, such as Tailscale or playit.gg.</value></data>
+  <data name="NoBoreRelease" xml:space="preserve"><value>'{0}' does not define the Bore release.</value></data>
+  <data name="AntivirusNotice" xml:space="preserve"><value>An antivirus may block or quarantine Bore. To use it, add its folder as an exception, at your own discretion.</value></data>
+  <data name="CopyFolderPath" xml:space="preserve"><value>Copy folder path</value></data>
+  <data name="NewConnection" xml:space="preserve"><value>New connection</value></data>
+  <data name="Alias" xml:space="preserve"><value>Alias</value></data>
+  <data name="AliasHint" xml:space="preserve"><value>For example, Minecraft with friends</value></data>
+  <data name="PublicPortHelp" xml:space="preserve"><value>If left empty, Bore assigns a free port, which may change each time. With a specific port, the address is always the same, but it fails if someone else is using it.</value></data>
+  <data name="GeneratePort" xml:space="preserve"><value>Generate a random port</value></data>
+  <data name="Connecting" xml:space="preserve"><value>Connecting…</value></data>
+  <data name="Inactive" xml:space="preserve"><value>Inactive</value></data>
+  <data name="PublicPortFormat" xml:space="preserve"><value>Public port {0}</value></data>
+  <data name="DeleteConnectionMessage" xml:space="preserve"><value>The connection will be closed and removed.</value></data>
+  <data name="BoreBlocked" xml:space="preserve"><value>Access to the Bore file was denied, usually by the antivirus. Add the folder as an exception and try again. If it persists, restart the computer and delete the folder.</value></data>
 </root>

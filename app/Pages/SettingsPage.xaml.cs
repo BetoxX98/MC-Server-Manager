@@ -31,6 +31,8 @@ internal sealed partial class SettingsPage : UserControl, IPage
         StartupSwitch.IsOn = StartupService.IsEnabled;
     }
 
+    public event Action? OnlineRequested;
+
     public string Title => Strings.Settings;
 
     public void Show()
@@ -55,6 +57,8 @@ internal sealed partial class SettingsPage : UserControl, IPage
             ? Strings.StartWithWindowsHint
             : Strings.StartWithWindowsWindowHint;
     }
+
+    private void OnOnlineClick(object sender, RoutedEventArgs e) => OnlineRequested?.Invoke();
 
     private async void OnFolderClick(object sender, RoutedEventArgs e)
     {

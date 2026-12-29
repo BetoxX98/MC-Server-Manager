@@ -9,7 +9,7 @@ Crea y maneja servidores de Minecraft (Vanilla o Fabric) en tu propio PC, desde 
 
 | | Aplicación de escritorio | Línea de comandos (CLI) |
 |---|---|---|
-| Para qué | Crear y gestionar: consola, configuración y jugadores | Crear, arrancar, parar y borrar; se puede automatizar |
+| Para qué | Crear y gestionar: consola, configuración y jugadores | Crear, arrancar, parar, borrar e instalar Bore; se puede automatizar |
 | Dónde está | `app/` | `cli/` |
 | Cómo funciona | [Funcionalidades](docs/app.md) | [Funcionalidades y comandos](docs/cli.md) |
 | Cómo está hecha | [Arquitectura](docs/app-architecture.md) | [Arquitectura](docs/cli-architecture.md) |

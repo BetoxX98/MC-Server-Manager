@@ -39,6 +39,7 @@ Aplicación de escritorio para preparar y manejar, en pocos segundos, un servido
 - Carpeta donde se guardan los servidores.
 - Arranque con Windows.
 - Icono en la bandeja para tenerla en segundo plano.
+- Instalar Bore, para abrir el servidor a internet.
 
 ### Reglas que se cumplen siempre
 
@@ -77,6 +78,17 @@ Mientras está iniciando o deteniéndose aparece una barra de carga y no se pued
 | Idioma | Español, inglés o el de Windows (si no es español, inglés). Se aplica al momento. No se puede cambiar mientras se crea un servidor | Windows |
 | Icono en la bandeja | Activa el [panel inferior](#5-panel-inferior) y, con él, el funcionamiento en segundo plano | Activado |
 | Arrancar con Windows | Abre la aplicación al iniciar sesión | Desactivado |
+| Online | Abre la configuración para conexiones desde fuera de la red local | |
+
+### Online
+
+La aplicación integra [Bore](https://github.com/ekzhang/bore), una herramienta de terceros que abre un túnel TCP a través de un servidor público, sin abrir puertos en el router. Bore no cifra el tráfico. También se puede abrir el puerto en el router o usar otro sistema, como Tailscale o playit.gg.
+
+- **Instalar** descarga Bore en la carpeta de la aplicación y comprueba que el fichero sea el original.
+- **Antivirus:** puede bloquear Bore. La pantalla avisa y permite copiar la ruta de la carpeta `bore/` para añadirla como excepción.
+- **Nueva conexión:** alias, puerto local y puerto público. El público puede dejarse vacío (lo asigna Bore), escribirse o generarse al azar entre los poco usados. Al añadirla se abre.
+- Cada conexión se puede iniciar, detener, copiar su dirección y eliminar. Si no se puede abrir, se muestra el motivo.
+- Al **salir** de la aplicación se cierran; al volver a abrirla aparecen guardadas e inactivas. Cerrar la ventana a la bandeja las mantiene.
 
 ---
 

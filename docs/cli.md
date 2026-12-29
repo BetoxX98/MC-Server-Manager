@@ -1,6 +1,6 @@
 # MC Server Manager: línea de comandos
 
-Cuatro scripts para crear, arrancar, parar y borrar servidores de Minecraft desde la consola. Muestran sus textos en inglés.
+Scripts para crear, arrancar, parar y borrar servidores de Minecraft desde la consola, y para instalar Bore. Muestran sus textos en inglés.
 
 1. [Funcionalidades](#1-funcionalidades)
 2. [Comandos](#2-comandos)
@@ -32,6 +32,10 @@ Cuatro scripts para crear, arrancar, parar y borrar servidores de Minecraft desd
 - Borrar un servidor con su mundo. Si está encendido, hay que pararlo antes.
 - **Solo puede haber un servidor encendido a la vez.**
 
+### Instalar Bore
+
+- Comprueba si [Bore](https://github.com/ekzhang/bore) está instalado y, si no, lo descarga en `bore/`. Es una herramienta de terceros para abrir un servidor a internet.
+
 ### Forma de uso
 
 - **Interactiva:** pregunta lo que falte. Las listas permiten buscar escribiendo.
@@ -57,6 +61,7 @@ Requisitos: Windows x64, SDK de .NET 10.0.300 o superior y conexión a internet.
 | `dotnet run cli/start-server.cs` | Arranca un servidor preguntando cuál |
 | `dotnet run cli/stop-server.cs` | Para un servidor encendido |
 | `dotnet run cli/delete-server.cs` | Borra un servidor |
+| `dotnet run cli/install-bore.cs` | Instala Bore si no lo está. No admite parámetros |
 
 Los parámetros van después de `--`:
 

@@ -1,6 +1,7 @@
 # Descargas en caché: se vuelven a obtener a partir de versions.json
 /java/
 /jars/
+/bore/
 
 # Servidores creados: mundos, configuración e IPs y nombres de jugadores
 /servers/

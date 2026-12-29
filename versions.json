@@ -1,4 +1,5 @@
 {
+  "bore": { "version": "0.6.0", "url": "https://github.com/ekzhang/bore/releases/download/v0.6.0/bore-v0.6.0-x86_64-pc-windows-msvc.zip", "sha256": "01709c64fe2787cdc9a21d7030b0f08ad72dff0c36b7ecb72f4f667a55a34b4f" },
   "versions": [
     {
       "minecraft": "26.4.1",

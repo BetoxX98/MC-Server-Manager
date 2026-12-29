@@ -21,16 +21,18 @@ internal sealed partial class MainWindow : Window
 
     private readonly SettingsService _settings;
     private readonly ServerService _servers;
+    private readonly TunnelService _tunnels;
     private MainView _view;
     private AppLanguage _language;
     private bool _placed;
     private WindowMode _mode;
     private bool _exitAsked;
 
-    public MainWindow(SettingsService settings, ServerService servers)
+    public MainWindow(SettingsService settings, ServerService servers, TunnelService tunnels)
     {
         _settings = settings;
         _servers = servers;
+        _tunnels = tunnels;
         _view = CreateView();
         _language = settings.Current.Language;
 
@@ -147,7 +149,7 @@ internal sealed partial class MainWindow : Window
 
     private MainView CreateView()
     {
-        var view = new MainView(_settings, _servers, WindowNative.GetWindowHandle(this));
+        var view = new MainView(_settings, _servers, _tunnels, WindowNative.GetWindowHandle(this));
         view.PageChanged += SetMode;
         return view;
     }

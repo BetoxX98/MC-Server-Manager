@@ -15,6 +15,7 @@ public partial class App : Application
     private MainWindow? _window;
     private TrayWindow? _tray;
     private TrayIconService? _trayIcon;
+    private TunnelService? _tunnels;
 
     public App()
     {
@@ -49,7 +50,9 @@ public partial class App : Application
         SessionLog.Write(LogLevel.Info, Strings.LogApplicationStarted);
         var servers = new ServerService(ui, settings, root);
 
-        _window = new MainWindow(settings, servers);
+        _tunnels = new TunnelService();
+
+        _window = new MainWindow(settings, servers, _tunnels);
         _window.ExitRequested += RequestExit;
         _tray = new TrayWindow(settings, servers);
         _tray.CreateRequested += () => _window.ShowCreate();
@@ -92,6 +95,7 @@ public partial class App : Application
             return;
 
         _trayIcon?.Dispose();
+        _tunnels?.Dispose();
         Exit();
     }
 }

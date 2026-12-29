@@ -11,11 +11,12 @@ flowchart TD
         start[cli/start-server.cs]
         stop[cli/stop-server.cs]
         delete[cli/delete-server.cs]
+        bore[cli/install-bore.cs]
     end
     common[cli/common.cs<br>parámetros y mensajes]
     core[shared/<br>McServerManager.Core]
     disk[(Disco)]
-    web([Mojang · Fabric · Adoptium · Modrinth])
+    web([Mojang · Fabric · Adoptium · Modrinth · Bore])
 
     Scripts --> common
     Scripts --> core
@@ -36,6 +37,7 @@ flowchart TD
 | Catálogo y rutas | `VersionCatalog`, `AppPaths` |
 | Creación | `ServerCreator`, `Downloader`, `JavaInstaller`, `ModpackInstaller`, `ServerBuilder` |
 | Servidores creados | `ServerCatalog`, `ServerLauncher`, `ServerControl` |
+| Herramientas de terceros | `BoreInstaller`, `BoreTunnel`, `BorePorts` |
 | Comunes | `SessionLog`, `Validation`, `Strings` (textos en `.resx`) |
 
 ## Crear un servidor
@@ -60,11 +62,12 @@ Para pararlo se envía `stop`:
 |---|---|
 | `versions.json` | Versiones disponibles y sus descargas |
 | `java/`, `jars/` | Caché compartida entre servidores |
+| `bore/` | Bore, en la versión indicada en `versions.json` |
 | `modpacks/<versión>/` | Modpacks `.mrpack` |
 | `servers/<versión>/<nombre>/` | Un servidor: mundo, configuración y `start.bat` |
 | `logs/` | Un fichero por ejecución |
 
-`java/`, `jars/`, `servers/` y `logs/` se crean solas y no se suben a Git.
+`java/`, `jars/`, `bore/`, `servers/` y `logs/` se crean solas y no se suben a Git.
 
 ### Catálogo de versiones
 

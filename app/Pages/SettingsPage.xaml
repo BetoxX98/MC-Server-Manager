@@ -45,6 +45,13 @@
                 <ToggleSwitch x:Name="StartupSwitch" MinWidth="0" OnContent="{x:Bind res:Strings.On}" OffContent="{x:Bind res:Strings.Off}" Toggled="OnStartupToggled"
                               AutomationProperties.Name="{x:Bind res:Strings.StartWithWindows}" />
             </toolkit:SettingsCard>
+
+            <toolkit:SettingsCard Header="{x:Bind res:Strings.Online}" Description="{x:Bind res:Strings.OnlineHint}"
+                                  IsClickEnabled="True" Click="OnOnlineClick">
+                <toolkit:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE968;" />
+                </toolkit:SettingsCard.HeaderIcon>
+            </toolkit:SettingsCard>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

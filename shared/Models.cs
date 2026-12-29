@@ -2,7 +2,7 @@ namespace McServerManager.Core;
 
 #region Version catalog
 
-public record VersionCatalogFile(IReadOnlyList<MinecraftVersion> Versions);
+public record VersionCatalogFile(IReadOnlyList<MinecraftVersion> Versions, BoreRelease? Bore = null);
 
 // FabricServer es null en las versiones que no lo soportan (anteriores a la 1.14).
 public record MinecraftVersion(

@@ -75,6 +75,16 @@ public record AppPaths(string Root, string? ServersFolder = null)
 
     #endregion
 
+    #region Bore
+
+    public string BoreRoot => Path.Combine(Root, "bore");
+
+    public string BoreArchive(BoreRelease release) => Path.Combine(BoreRoot, Path.GetFileName(release.Url.LocalPath));
+
+    public string BoreDirectory(BoreRelease release) => Path.Combine(BoreRoot, release.Version);
+
+    #endregion
+
     #region Modpacks
 
     public string ModpacksDirectory(MinecraftVersion version) => Path.Combine(Root, "modpacks", version.Minecraft);

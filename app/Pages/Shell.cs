@@ -13,10 +13,13 @@ internal static class Shell
         Process.Start(new ProcessStartInfo { FileName = directory, UseShellExecute = true });
     }
 
-    public static void CopyAddress(string serverDirectory)
+    public static void CopyAddress(string serverDirectory) =>
+        Copy(Network.LocalAddress(ServerProperties.Port(serverDirectory)));
+
+    public static void Copy(string text)
     {
         var data = new DataPackage();
-        data.SetText(Network.LocalAddress(ServerProperties.Port(serverDirectory)));
+        data.SetText(text);
         Clipboard.SetContent(data);
     }
 }

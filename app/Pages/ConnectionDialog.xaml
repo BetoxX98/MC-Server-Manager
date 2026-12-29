@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="McServerManager.App.Pages.ConnectionDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:res="using:McServerManager.Core"
+    Style="{StaticResource DefaultContentDialogStyle}"
+    DefaultButton="Primary"
+    Title="{x:Bind res:Strings.NewConnection}"
+    PrimaryButtonText="{x:Bind res:Strings.Add}"
+    CloseButtonText="{x:Bind res:Strings.Cancel}"
+    PrimaryButtonClick="OnAddClick">
+    <StackPanel Spacing="12" Width="360">
+        <TextBox x:Name="AliasBox" Header="{x:Bind res:Strings.Alias}" PlaceholderText="{x:Bind res:Strings.AliasHint}" MaxLength="60" />
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Grid RowDefinitions="24,Auto" RowSpacing="8">
+                <TextBlock Text="{x:Bind res:Strings.LocalPort}" VerticalAlignment="Center" />
+                <NumberBox x:Name="LocalPortBox" Grid.Row="1" Value="25565" Minimum="1" Maximum="65535"
+                           AutomationProperties.Name="{x:Bind res:Strings.LocalPort}" />
+            </Grid>
+
+            <Grid Grid.Column="1" RowDefinitions="24,Auto" RowSpacing="8" ColumnDefinitions="*,Auto" ColumnSpacing="4">
+                <StackPanel Orientation="Horizontal" Spacing="4">
+                    <TextBlock Text="{x:Bind res:Strings.PublicPort}" VerticalAlignment="Center" />
+                    <!-- Flyout y no diálogo: Windows no admite uno encima de otro. -->
+                    <Button Width="32" Height="24" Padding="0" Background="Transparent" BorderThickness="0"
+                            AutomationProperties.Name="{x:Bind res:Strings.WhatIsItFor}" ToolTipService.ToolTip="{x:Bind res:Strings.WhatIsItFor}">
+                        <FontIcon Glyph="&#xE946;" FontSize="14" />
+                        <Button.Flyout>
+                            <Flyout>
+                                <TextBlock Text="{x:Bind res:Strings.PublicPortHelp}" TextWrapping="Wrap" MaxWidth="280" />
+                            </Flyout>
+                        </Button.Flyout>
+                    </Button>
+                </StackPanel>
+                <NumberBox x:Name="PublicPortBox" Grid.Row="1" PlaceholderText="{x:Bind res:Strings.RandomPort}"
+                           AutomationProperties.Name="{x:Bind res:Strings.PublicPort}" />
+                <Button Grid.Row="1" Grid.Column="1" Height="32" Click="OnRandomClick"
+                        AutomationProperties.Name="{x:Bind res:Strings.GeneratePort}" ToolTipService.ToolTip="{x:Bind res:Strings.GeneratePort}">
+                    <FontIcon Glyph="&#xE8B1;" FontSize="14" />
+                </Button>
+            </Grid>
+        </Grid>
+    </StackPanel>
+</ContentDialog>
