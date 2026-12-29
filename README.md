@@ -43,3 +43,7 @@ dotnet run cli/create-server.cs
 
 - En el primer arranque, un servidor Fabric descarga por su cuenta el servidor vanilla y sus librerías.
 - Los servidores vanilla de la 1.7 a la 1.18 son vulnerables a Log4Shell (CVE-2021-44228). No los abras a internet sin aplicar la mitigación; ni la aplicación ni la CLI lo hacen.
+
+## Licencia
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md): **prohibido el uso comercial** sin permiso del autor. Para cualquier otro fin se puede usar, modificar y compartir, conservando el aviso de autor.

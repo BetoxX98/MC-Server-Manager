@@ -47,6 +47,10 @@ flowchart TD
 | Consola y jugadores | Sí | No |
 | Parar | `stop` por su entrada | `ServerControl`, igual que la [CLI](cli-architecture.md#saber-si-está-encendido-y-pararlo) |
 
+## Dependencias externas
+
+Las descargas, los servicios de internet y los paquetes están en [Dependencias](dependencies.md).
+
 ## Datos
 
 Los servidores y las descargas son los mismos de la [CLI](cli-architecture.md#datos-en-disco). La aplicación guarda además sus ajustes, entre ellos la carpeta de servidores.

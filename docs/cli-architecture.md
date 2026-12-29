@@ -29,6 +29,10 @@ flowchart TD
 | `cli/common.cs` | Lee parámetros y selecciona servidor | Se incluye en cada script con `#:include` |
 | `shared/` | Descarga, crea, arranca, para y borra | No pregunta ni pinta nada |
 
+## Dependencias externas
+
+Las descargas, los servicios de internet y los paquetes están en [Dependencias](dependencies.md).
+
 ## La librería
 
 | Área | Clases principales |
