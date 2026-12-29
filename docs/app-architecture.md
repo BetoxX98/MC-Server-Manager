@@ -54,6 +54,7 @@ flowchart TD
 - Se instala en `%LOCALAPPDATA%\Programs\MC Server Manager`, sin administrador, porque la aplicación escribe en su propia carpeta.
 - Al actualizar o desinstalar se conservan los servidores, las descargas, los logs y los ajustes.
 - No está firmado, así que Windows puede avisar al ejecutarlo.
+- Instala junto a la aplicación los avisos de las librerías incluidas (`installer/THIRD-PARTY-NOTICES.txt`). Hay que actualizarlo si cambian los paquetes o la versión de .NET.
 
 ## Dependencias externas
 

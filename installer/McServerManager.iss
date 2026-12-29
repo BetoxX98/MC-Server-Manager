@@ -53,6 +53,8 @@ Source: "{#PublishDir}\*"; DestDir: "{app}"; Excludes: "*.pdb"; Flags: ignorever
 ; El catalogo de versiones marca ademas la carpeta raiz de la aplicacion.
 Source: "..\versions.json"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LICENSE.md"; DestDir: "{app}"; Flags: ignoreversion
+; Avisos de las librerias incluidas. Actualizarlo si cambian los paquetes o la version de .NET.
+Source: "THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"
