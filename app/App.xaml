@@ -2,7 +2,8 @@
 <Application
     x:Class="McServerManager.App.App"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:toolkit="using:CommunityToolkit.WinUI.Controls">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -33,11 +34,27 @@
                 <Setter Property="Background" Value="{ThemeResource DividerStrokeColorDefaultBrush}" />
             </Style>
 
+            <!-- Un hueco del esqueleto de carga. -->
+            <Style x:Key="SkeletonStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource ControlStrongFillColorDisabledBrush}" />
+                <Setter Property="CornerRadius" Value="4" />
+            </Style>
+
+            <!-- Las tarjetas de ajustes y de crear servidor, con las mismas esquinas y sin borde, como las demás. -->
+            <Style TargetType="toolkit:SettingsCard">
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="BorderThickness" Value="0" />
+            </Style>
+
+            <!-- Los avisos, igual. -->
+            <Style TargetType="InfoBar">
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="BorderThickness" Value="0" />
+            </Style>
+
             <Style x:Key="CardStyle" TargetType="Border">
                 <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
-                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
-                <Setter Property="BorderThickness" Value="1" />
-                <Setter Property="CornerRadius" Value="6" />
+                <Setter Property="CornerRadius" Value="8" />
                 <Setter Property="Padding" Value="12,10" />
             </Style>
         </ResourceDictionary>

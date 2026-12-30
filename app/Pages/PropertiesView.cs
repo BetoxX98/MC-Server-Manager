@@ -24,6 +24,15 @@ internal sealed partial class PropertiesView : Grid
     // Fijo abajo, en su propia fila: nunca tapa las tarjetas.
     private readonly Border _footer = new() { BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(0, 12, 0, 0), Visibility = Visibility.Collapsed };
 
+    // Lo que se ve mientras se montan las tarjetas, y cuántas veces se ha pedido cargar.
+    private readonly PropertiesSkeleton _skeleton = new() { Visibility = Visibility.Collapsed };
+    private readonly Grid _top;
+    private readonly ScrollViewer _scroller;
+    private int _loads;
+
+    // Lo justo para que el esqueleto llegue a pintarse antes de ocupar la interfaz.
+    private static readonly TimeSpan SkeletonDelay = TimeSpan.FromMilliseconds(100);
+
     public PropertiesView()
     {
         RowSpacing = 4;
@@ -65,9 +74,14 @@ internal sealed partial class PropertiesView : Grid
         var scroller = new ScrollViewer { Content = _sections };
         SetRow(scroller, 1);
         Children.Add(scroller);
+
+        SetRowSpan(_skeleton, 3);
+        Children.Add(_skeleton);
+        _top = top;
+        _scroller = scroller;
     }
 
-    private sealed record Section(PropertyCategory Category, FrameworkElement Root, CardGrid Cards, Button Toggle);
+    private sealed record Section(PropertyCategory Category, FrameworkElement Root, CardGrid Cards, Button Toggle, FontIcon Chevron);
 
     /// <summary>Guarda los cambios. Devuelve el error si no se puede.</summary>
     public Func<IReadOnlyDictionary<string, string>, string?>? SaveChanges { get; set; }
@@ -75,7 +89,27 @@ internal sealed partial class PropertiesView : Grid
     public bool HasChanges => _changes.Count > 0;
 
     /// <summary>Lee el fichero y monta una tarjeta por propiedad. Nada se guarda hasta pulsar Guardar.</summary>
-    public void Load(string directory, string version)
+    public async void Load(string directory, string version)
+    {
+        var load = ++_loads;
+        ShowSkeleton(true);
+        await Task.Delay(SkeletonDelay);
+
+        // Se ha vuelto a pedir mientras tanto: manda la última.
+        if (load != _loads)
+            return;
+
+        Build(directory, version);
+        ShowSkeleton(false);
+    }
+
+    private void ShowSkeleton(bool loading)
+    {
+        _skeleton.Visibility = loading ? Visibility.Visible : Visibility.Collapsed;
+        _top.Visibility = _scroller.Visibility = loading ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private void Build(string directory, string version)
     {
         _saved.Clear();
         _changes.Clear();
@@ -111,10 +145,10 @@ internal sealed partial class PropertiesView : Grid
         ApplyFilter();
     }
 
-    // Nombre a la izquierda, botón de plegar a la derecha, una línea fina y sus tarjetas.
+    // Una fila que entera pliega y despliega (icono, nombre y flecha), una línea fina y sus tarjetas.
     private void AddSection(PropertyCategory category, string name, CardGrid cards)
     {
-        var header = new Grid { Margin = new Thickness(2, 12, 0, 2), ColumnSpacing = 8 };
+        var header = new Grid { ColumnSpacing = 8 };
         header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         header.ColumnDefinitions.Add(new ColumnDefinition());
         header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -132,11 +166,18 @@ internal sealed partial class PropertiesView : Grid
         SetColumn(title, 1);
         header.Children.Add(title);
 
+        var chevron = new FontIcon { FontSize = 12, Margin = new Thickness(0, 0, 14, 0) };
+        SetColumn(chevron, 2);
+        header.Children.Add(chevron);
+
         var toggle = new Button
         {
-            Width = 40,
+            Content = header,
             Height = 32,
-            Padding = new Thickness(0),
+            Margin = new Thickness(0, 12, 0, 2),
+            Padding = new Thickness(8, 0, 0, 0),
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            HorizontalContentAlignment = HorizontalAlignment.Stretch,
             Background = new SolidColorBrush(Microsoft.UI.Colors.Transparent),
             BorderThickness = new Thickness(0)
         };
@@ -147,11 +188,9 @@ internal sealed partial class PropertiesView : Grid
 
             ApplyFilter();
         };
-        SetColumn(toggle, 2);
-        header.Children.Add(toggle);
 
         var section = new StackPanel();
-        section.Children.Add(header);
+        section.Children.Add(toggle);
         section.Children.Add(new Border
         {
             Style = (Style)Application.Current.Resources["DividerStyle"],
@@ -159,7 +198,7 @@ internal sealed partial class PropertiesView : Grid
         });
         section.Children.Add(cards);
         _sections.Children.Add(section);
-        _groups.Add(new Section(category, section, cards, toggle));
+        _groups.Add(new Section(category, section, cards, toggle, chevron));
     }
 
     // Glifos de Segoe Fluent Icons.
@@ -180,9 +219,8 @@ internal sealed partial class PropertiesView : Grid
         var action = expanded ? Strings.CollapseSection : Strings.ExpandSection;
 
         group.Cards.Visibility = expanded ? Visibility.Visible : Visibility.Collapsed;
-        group.Toggle.Content = new FontIcon { Glyph = expanded ? "\uE70E" : "\uE70D", FontSize = 12 };
-        ToolTipService.SetToolTip(group.Toggle, action);
-        AutomationProperties.SetName(group.Toggle, action);
+        group.Chevron.Glyph = expanded ? "\uE70E" : "\uE70D";
+        AutomationProperties.SetName(group.Toggle, $"{action} {Labels.Category(group.Category)}");
     }
 
     private void ApplyFilter()
@@ -207,7 +245,8 @@ internal sealed partial class PropertiesView : Grid
                 : Visibility.Collapsed;
             // Filtrando se ve todo lo que coincide, así que no hay nada que plegar.
             var filtering = text.Length > 0 || selected is not null;
-            group.Toggle.Visibility = filtering ? Visibility.Collapsed : Visibility.Visible;
+            group.Toggle.IsHitTestVisible = group.Toggle.IsTabStop = !filtering;
+            group.Chevron.Visibility = filtering ? Visibility.Collapsed : Visibility.Visible;
             ShowExpanded(group, filtering || !_collapsed.Contains(group.Category));
             group.Cards.InvalidateMeasure();
         }

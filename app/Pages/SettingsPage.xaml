@@ -16,6 +16,13 @@
                 <Button x:Name="FolderButton" Content="{x:Bind res:Strings.Change}" Click="OnFolderClick" />
             </toolkit:SettingsCard>
 
+            <toolkit:SettingsCard Header="{x:Bind res:Strings.Modpacks}" Description="{x:Bind res:Strings.ModpacksHint}">
+                <toolkit:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE7B8;" />
+                </toolkit:SettingsCard.HeaderIcon>
+                <Button Content="{x:Bind res:Strings.Open}" Click="OnModpacksClick" AutomationProperties.Name="{x:Bind res:Strings.ModpacksFolder}" />
+            </toolkit:SettingsCard>
+
             <toolkit:SettingsCard Header="{x:Bind res:Strings.Theme}">
                 <toolkit:SettingsCard.HeaderIcon>
                     <FontIcon Glyph="&#xE771;" />
@@ -44,6 +51,26 @@
                 </toolkit:SettingsCard.HeaderIcon>
                 <ToggleSwitch x:Name="StartupSwitch" MinWidth="0" OnContent="{x:Bind res:Strings.On}" OffContent="{x:Bind res:Strings.Off}" Toggled="OnStartupToggled"
                               AutomationProperties.Name="{x:Bind res:Strings.StartWithWindows}" />
+            </toolkit:SettingsCard>
+
+            <toolkit:SettingsCard Header="{x:Bind res:Strings.ExitApp}">
+                <toolkit:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xF3B1;" />
+                </toolkit:SettingsCard.HeaderIcon>
+                <Button Content="{x:Bind res:Strings.Exit}" Click="OnExitClick" BackgroundSizing="OuterBorderEdge" AutomationProperties.Name="{x:Bind res:Strings.ExitApp}">
+                    <!-- Un rojo suave, también al pasar el ratón y al pulsar. -->
+                    <Button.Resources>
+                        <SolidColorBrush x:Key="ButtonBackground" Color="#CF6660" />
+                        <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#D7746E" />
+                        <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#B85751" />
+                        <SolidColorBrush x:Key="ButtonForeground" Color="White" />
+                        <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="White" />
+                        <SolidColorBrush x:Key="ButtonForegroundPressed" Color="White" />
+                        <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent" />
+                        <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent" />
+                        <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent" />
+                    </Button.Resources>
+                </Button>
             </toolkit:SettingsCard>
         </StackPanel>
     </ScrollViewer>

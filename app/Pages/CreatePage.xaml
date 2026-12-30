@@ -20,7 +20,7 @@
         <ScrollViewer>
             <StackPanel Margin="40,0,40,24" MaxWidth="560">
 
-                <StackPanel x:Name="BasicStep" Spacing="3">
+                <StackPanel x:Name="BasicStep" Spacing="4">
                     <TextBlock Text="{x:Bind res:Strings.StepBasic}" Style="{StaticResource StepTitle}" />
                     <toolkit:SettingsCard Header="{x:Bind res:Strings.MinecraftVersion}">
                         <toolkit:SettingsCard.HeaderIcon>
@@ -63,7 +63,7 @@
                     </toolkit:SettingsCard>
                 </StackPanel>
 
-                <StackPanel x:Name="ServerStep" Spacing="3" Visibility="Collapsed">
+                <StackPanel x:Name="ServerStep" Spacing="4" Visibility="Collapsed">
                     <TextBlock Text="{x:Bind res:Strings.StepServer}" Style="{StaticResource StepTitle}" />
                     <toolkit:SettingsCard Header="{x:Bind res:Strings.RamInGb}">
                         <toolkit:SettingsCard.HeaderIcon>
@@ -91,7 +91,7 @@
                     </toolkit:SettingsCard>
                 </StackPanel>
 
-                <StackPanel x:Name="WorldStep" Spacing="3" Visibility="Collapsed">
+                <StackPanel x:Name="WorldStep" Spacing="4" Visibility="Collapsed">
                     <TextBlock Text="{x:Bind res:Strings.StepWorld}" Style="{StaticResource StepTitle}" />
                     <toolkit:SettingsCard Header="{x:Bind res:Strings.GameMode}">
                         <toolkit:SettingsCard.HeaderIcon>
@@ -107,13 +107,20 @@
                     </toolkit:SettingsCard>
                 </StackPanel>
 
-                <StackPanel x:Name="FinishStep" Spacing="3" Visibility="Collapsed">
+                <StackPanel x:Name="FinishStep" Spacing="4" Visibility="Collapsed">
                     <TextBlock Text="{x:Bind res:Strings.StepReview}" Style="{StaticResource StepTitle}" />
                     <Border Style="{StaticResource CardStyle}" Padding="16">
                         <!-- Tabla de característica y valor; las filas se rellenan desde el código. -->
                         <Grid x:Name="Summary" ColumnDefinitions="140,*" ColumnSpacing="12" RowSpacing="8" />
                     </Border>
-                    <StackPanel x:Name="Options" Spacing="3">
+                    <StackPanel x:Name="Options" Spacing="4">
+                        <toolkit:SettingsCard x:Name="StartCard" Header="{x:Bind res:Strings.StartWhenReady}">
+                            <toolkit:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xF5B0;" />
+                            </toolkit:SettingsCard.HeaderIcon>
+                            <ToggleSwitch x:Name="StartSwitch" MinWidth="0" OnContent="{x:Bind res:Strings.On}" OffContent="{x:Bind res:Strings.Off}" IsOn="True"
+                                          AutomationProperties.Name="{x:Bind res:Strings.StartWhenReady}" />
+                        </toolkit:SettingsCard>
                         <toolkit:SettingsCard Header="{x:Bind res:Strings.AcceptEula}">
                             <toolkit:SettingsCard.HeaderIcon>
                                 <FontIcon Glyph="&#xE8A5;" />
@@ -123,13 +130,6 @@
                             </toolkit:SettingsCard.Description>
                             <ToggleSwitch x:Name="EulaSwitch" MinWidth="0" OnContent="{x:Bind res:Strings.Yes}" OffContent="{x:Bind res:Strings.No}" Toggled="OnEulaChanged"
                                           AutomationProperties.Name="{x:Bind res:Strings.AcceptEula}" />
-                        </toolkit:SettingsCard>
-                        <toolkit:SettingsCard x:Name="StartCard" Header="{x:Bind res:Strings.StartWhenReady}">
-                            <toolkit:SettingsCard.HeaderIcon>
-                                <FontIcon Glyph="&#xF5B0;" />
-                            </toolkit:SettingsCard.HeaderIcon>
-                            <ToggleSwitch x:Name="StartSwitch" MinWidth="0" OnContent="{x:Bind res:Strings.On}" OffContent="{x:Bind res:Strings.Off}" IsOn="True"
-                                          AutomationProperties.Name="{x:Bind res:Strings.StartWhenReady}" />
                         </toolkit:SettingsCard>
                     </StackPanel>
                     <StackPanel x:Name="ProgressPanel" Spacing="8" Margin="0,12,0,0" Visibility="Collapsed">

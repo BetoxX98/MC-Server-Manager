@@ -33,7 +33,8 @@ internal sealed partial class DetailPage : UserControl, IPage
 
         SettingsPanel.SaveChanges = changes => Try(() => _servers.SaveProperties(_server, changes));
         _type = ServerCatalog.TypeOf(Directory);
-        Detail.Text = string.Format(Strings.DetailFormat, server.Version, _type);
+        VersionText.Text = server.Version;
+        TypeText.Text = _type.ToString();
         ModsButton.Visibility = Visible(_type == ServerType.Fabric);
 
         _copied = DispatcherQueue.CreateTimer();
@@ -61,7 +62,7 @@ internal sealed partial class DetailPage : UserControl, IPage
     {
         _servers.Changed -= Refresh;
         _playersRefresh.Stop();
-        Lines.ItemsSource = null;
+        Output.Lines = null;
     }
 
     private void Refresh()
@@ -87,8 +88,8 @@ internal sealed partial class DetailPage : UserControl, IPage
         // La consola es del servidor encendido o del último que lo estuvo.
         var lines = _servers.ConsoleOwner == _server && !isExternal ? _servers.Console : null;
 
-        if (!ReferenceEquals(Lines.ItemsSource, lines))
-            Lines.ItemsSource = lines;
+        if (!ReferenceEquals(Output.Lines, lines))
+            Output.Lines = lines;
 
         PlayersPanel.Update(_servers, _server);
     }
@@ -146,9 +147,14 @@ internal sealed partial class DetailPage : UserControl, IPage
         }.ShowAsync();
     }
 
-    private void OnCopyClick(object sender, RoutedEventArgs e)
+    private async void OnCopyClick(object sender, RoutedEventArgs e)
     {
-        Shell.CopyAddress(Directory);
+        if (await Shell.CopyAddressAsync(Directory) is { } error)
+        {
+            await ShowErrorAsync(error);
+            return;
+        }
+
         CopyIcon.Glyph = CopiedGlyph;
         _copied.Stop();
         _copied.Start();

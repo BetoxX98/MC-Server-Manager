@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using McServerManager.Core;
 using McServerManager.App.Interop;
 using McServerManager.App.Services;
@@ -13,12 +14,15 @@ namespace McServerManager.App;
 /// <summary>La ventana principal: Mica, barra de título y tema. El contenido es <see cref="MainView"/>.</summary>
 internal sealed partial class MainWindow : Window
 {
-    // Fijo en las páginas; más alto al crear, con el alto ajustable; y apaisado (16:9) en el detalle
-    // de un servidor, donde es su mínimo y deja agrandarla o maximizarla.
-    private static readonly (double Width, double Height) Compact = (640, 640);
-    private static readonly (double Width, double Height) Tall = (640, 800);
+    // Fijo en las páginas; y apaisado (16:9) en el detalle de un servidor, donde es su mínimo y deja
+    // agrandarla o maximizarla.
+    private static readonly (double Width, double Height) Compact = (640, 800);
     private static readonly (double Width, double Height) Wide = (1280, 720);
 
+    // Lo que tarda la ventana en pasar de un tamaño a otro.
+    private static readonly TimeSpan ResizeDuration = TimeSpan.FromMilliseconds(220);
+
+    private EventHandler<object>? _resizing;
     private readonly SettingsService _settings;
     private readonly ServerService _servers;
     private MainView _view;
@@ -149,6 +153,7 @@ internal sealed partial class MainWindow : Window
     {
         var view = new MainView(_settings, _servers, WindowNative.GetWindowHandle(this));
         view.PageChanged += SetMode;
+        view.ExitRequested += () => ExitRequested?.Invoke();
         return view;
     }
 
@@ -189,6 +194,7 @@ internal sealed partial class MainWindow : Window
             return;
 
         _mode = mode;
+        StopResize();
 
         // Minimizada no admite otro tamaño (al restaurarse recuperaba el anterior), y solo el
         // apaisado puede seguir maximizado.
@@ -211,12 +217,7 @@ internal sealed partial class MainWindow : Window
     /// </summary>
     private SizeInt32 SizeFor(double scale, RectInt32 work)
     {
-        var (width, height) = _mode switch
-        {
-            WindowMode.Wide => Wide,
-            WindowMode.Tall => Tall,
-            _ => Compact
-        };
+        var (width, height) = _mode == WindowMode.Wide ? Wide : Compact;
 
         if (_mode == WindowMode.Wide)
         {
@@ -236,13 +237,7 @@ internal sealed partial class MainWindow : Window
         // Primero se quita el máximo anterior, para que no choque con el nuevo mínimo.
         presenter.PreferredMaximumWidth = null;
         presenter.PreferredMinimumWidth = size.Width;
-        presenter.PreferredMinimumHeight = _mode == WindowMode.Tall
-            ? Math.Min((int)(Compact.Height * scale), size.Height)
-            : size.Height;
-
-        // Al crear solo se ajusta el alto.
-        if (_mode == WindowMode.Tall)
-            presenter.PreferredMaximumWidth = size.Width;
+        presenter.PreferredMinimumHeight = size.Height;
     }
 
     /// <summary>Cambia al tamaño del modo actual, sin mover el centro más de lo necesario.</summary>
@@ -254,12 +249,68 @@ internal sealed partial class MainWindow : Window
         var x = AppWindow.Position.X + ((AppWindow.Size.Width - size.Width) / 2);
         var y = AppWindow.Position.Y + ((AppWindow.Size.Height - size.Height) / 2);
 
-        SetLimits(size, scale);
-        AppWindow.MoveAndResize(new RectInt32(
+        var target = new RectInt32(
             Math.Clamp(x, work.X, work.X + work.Width - size.Width),
             Math.Clamp(y, work.Y, work.Y + work.Height - size.Height),
             size.Width,
-            size.Height));
+            size.Height);
+
+        // Oculta o con las animaciones de Windows desactivadas, el cambio es directo.
+        if (!AppWindow.IsVisible || !new Windows.UI.ViewManagement.UISettings().AnimationsEnabled)
+        {
+            SetLimits(size, scale);
+            AppWindow.MoveAndResize(target);
+            return;
+        }
+
+        Animate(target, () => SetLimits(size, scale));
+    }
+
+    /// <summary>Lleva la ventana hasta el destino fotograma a fotograma, frenando al llegar.</summary>
+    private void Animate(RectInt32 to, Action done)
+    {
+        // Sin los límites del modo anterior, que no dejarían pasar por los tamaños intermedios.
+        if (AppWindow.Presenter is OverlappedPresenter presenter)
+        {
+            presenter.PreferredMaximumWidth = null;
+            presenter.PreferredMinimumWidth = null;
+            presenter.PreferredMinimumHeight = null;
+        }
+
+        var from = new RectInt32(AppWindow.Position.X, AppWindow.Position.Y, AppWindow.Size.Width, AppWindow.Size.Height);
+        var watch = Stopwatch.StartNew();
+
+        // Al encoger, la ventana va por delante del redibujado y el contenido se vería desplazado:
+        // se oculta y entra cuando ya tiene su tamaño.
+        if (to.Width < from.Width)
+            _view.HideContent();
+
+        _resizing = (_, _) =>
+        {
+            var progress = Math.Min(1, watch.Elapsed / ResizeDuration);
+            var eased = 1 - Math.Pow(1 - progress, 3);
+            int Step(int start, int end) => start + (int)Math.Round((end - start) * eased);
+
+            AppWindow.MoveAndResize(new RectInt32(
+                Step(from.X, to.X), Step(from.Y, to.Y), Step(from.Width, to.Width), Step(from.Height, to.Height)));
+
+            if (progress < 1)
+                return;
+
+            StopResize();
+            done();
+        };
+        CompositionTarget.Rendering += _resizing;
+    }
+
+    private void StopResize()
+    {
+        if (_resizing is null)
+            return;
+
+        CompositionTarget.Rendering -= _resizing;
+        _resizing = null;
+        _view.RevealContent();
     }
 
     /// <summary>En el centro del monitor donde está el ratón.</summary>

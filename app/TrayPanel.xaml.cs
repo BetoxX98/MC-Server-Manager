@@ -100,7 +100,15 @@ internal sealed partial class TrayPanel : UserControl
         }
     }
 
-    private void OnCopyClick(object sender, RoutedEventArgs e) => Shell.CopyAddress(_servers.DirectoryOf(RowOf(sender).Entry));
+    private async void OnCopyClick(object sender, RoutedEventArgs e)
+    {
+        if (await Shell.CopyAddressAsync(_servers.DirectoryOf(RowOf(sender).Entry)) is { } error)
+        {
+            Error.Text = error;
+            Error.Visibility = Visibility.Visible;
+            ContentChanged?.Invoke();
+        }
+    }
 
     private void OnServerClick(object sender, RoutedEventArgs e) => ServerRequested?.Invoke(RowOf(sender).Entry);
 

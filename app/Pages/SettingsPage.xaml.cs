@@ -31,6 +31,8 @@ internal sealed partial class SettingsPage : UserControl, IPage
         StartupSwitch.IsOn = StartupService.IsEnabled;
     }
 
+    public event Action? ExitRequested;
+
     public string Title => Strings.Settings;
 
     public void Show()
@@ -55,6 +57,10 @@ internal sealed partial class SettingsPage : UserControl, IPage
             ? Strings.StartWithWindowsHint
             : Strings.StartWithWindowsWindowHint;
     }
+
+    private void OnExitClick(object sender, RoutedEventArgs e) => ExitRequested?.Invoke();
+
+    private void OnModpacksClick(object sender, RoutedEventArgs e) => Shell.OpenFolder(_servers.Paths.ModpacksRoot);
 
     private async void OnFolderClick(object sender, RoutedEventArgs e)
     {

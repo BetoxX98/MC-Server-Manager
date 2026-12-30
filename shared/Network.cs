@@ -1,22 +1,29 @@
+using System.Net;
 using System.Net.NetworkInformation;
-using System.Net.Sockets;
 
 namespace McServerManager.Core;
 
 public static class Network
 {
-    /// <summary>La dirección con la que entran los demás desde la red local.</summary>
-    public static string LocalAddress(int port)
-    {
-        var address = NetworkInterface.GetAllNetworkInterfaces()
-            .Where(network => network.OperationalStatus == OperationalStatus.Up)
-            .Select(network => network.GetIPProperties())
-            // Con puerta de enlace: descarta los adaptadores virtuales que no salen de este equipo.
-            .Where(properties => properties.GatewayAddresses.Count > 0)
-            .SelectMany(properties => properties.UnicastAddresses)
-            .FirstOrDefault(unicast => unicast.Address.AddressFamily == AddressFamily.InterNetwork);
+    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(5) };
 
-        return $"{address?.Address.ToString() ?? "localhost"}:{port}";
+    /// <summary>La dirección con la que entran los demás desde internet, con el puerto abierto en el router.</summary>
+    /// <exception cref="HttpRequestException">No se ha podido averiguar la IP pública.</exception>
+    public static async Task<string> PublicAddressAsync(int port)
+    {
+        try
+        {
+            var text = await Http.GetStringAsync("https://api.ipify.org").ConfigureAwait(false);
+
+            if (IPAddress.TryParse(text.Trim(), out var address))
+                return $"{address}:{port}";
+        }
+        catch (TaskCanceledException ex)
+        {
+            throw new HttpRequestException(ex.Message, ex);
+        }
+
+        throw new HttpRequestException(Strings.CouldNotGetAddress);
     }
 
     public static bool IsPortInUse(int port) =>

@@ -89,7 +89,10 @@ public record AppPaths(string Root, string? ServersFolder = null)
 
     #region Modpacks
 
-    public string ModpacksDirectory(MinecraftVersion version) => Path.Combine(Root, "modpacks", version.Minecraft);
+    /// <summary>La carpeta de todos los modpacks, con una subcarpeta por versión de Minecraft.</summary>
+    public string ModpacksRoot => Path.Combine(Root, "modpacks");
+
+    public string ModpacksDirectory(MinecraftVersion version) => Path.Combine(ModpacksRoot, version.Minecraft);
 
     public IReadOnlyList<string> Modpacks(MinecraftVersion version)
     {

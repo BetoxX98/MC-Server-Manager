@@ -13,9 +13,6 @@ internal enum WindowMode
     /// <summary>Tamaño fijo.</summary>
     Compact,
 
-    /// <summary>Más alta de entrada y con el alto ajustable.</summary>
-    Tall,
-
     /// <summary>Apaisada, ampliable y maximizable.</summary>
     Wide
 }
@@ -44,6 +41,9 @@ internal sealed partial class MainView : UserControl
     /// <summary>Cambia de página, con el modo de ventana que le corresponde.</summary>
     public event Action<WindowMode>? PageChanged;
 
+    /// <summary>Se ha pedido salir desde los ajustes.</summary>
+    public event Action? ExitRequested;
+
     #region Navigation
 
     public void ShowServers()
@@ -68,7 +68,12 @@ internal sealed partial class MainView : UserControl
         Navigate(_create, forward: true);
     }
 
-    public void ShowSettings() => Navigate(new SettingsPage(_settings, _servers, _window), forward: true);
+    public void ShowSettings()
+    {
+        var page = new SettingsPage(_settings, _servers, _window);
+        page.ExitRequested += () => ExitRequested?.Invoke();
+        Navigate(page, forward: true);
+    }
 
     public void ShowDetail(ServerEntry server) => Navigate(new DetailPage(_servers, server), forward: true);
 
@@ -86,12 +91,23 @@ internal sealed partial class MainView : UserControl
         var mode = page switch
         {
             DetailPage => WindowMode.Wide,
-            CreatePage => WindowMode.Tall,
             _ => WindowMode.Compact
         };
         Header.MaxWidth = mode == WindowMode.Wide ? double.PositiveInfinity : 560;
         PageChanged?.Invoke(mode);
         ViewTransition.SlideIn(PageContent, forward);
+    }
+
+    /// <summary>Deja solo la barra de título, mientras la ventana cambia de tamaño.</summary>
+    public void HideContent() => Header.Visibility = PageContent.Visibility = Visibility.Collapsed;
+
+    public void RevealContent()
+    {
+        if (PageContent.Visibility == Visibility.Visible)
+            return;
+
+        Header.Visibility = PageContent.Visibility = Visibility.Visible;
+        ViewTransition.SlideIn(PageContent, forward: false);
     }
 
     private void OnBackClick(object sender, RoutedEventArgs e) => ShowServers();

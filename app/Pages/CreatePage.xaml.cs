@@ -73,7 +73,6 @@ internal sealed partial class CreatePage : UserControl, IPage
         SetRange(PortBox, game.Port, GameOptions.MinPort, GameOptions.MaxPort);
         SetRange(PlayersBox, game.MaxPlayers, GameOptions.MinPlayers, GameOptions.MaxPlayers);
         OnlineModeSwitch.IsOn = game.OnlineMode;
-        EulaSwitch.IsOn = true;
         GameModeBox.ItemsSource = Labels.GameModes();
         GameModeBox.SelectedIndex = GameOptions.GameModes.IndexOf(game.GameMode);
         DifficultyBox.ItemsSource = Labels.Difficulties();
@@ -182,8 +181,7 @@ internal sealed partial class CreatePage : UserControl, IPage
         BackButton.Visibility = step > 0 && !_servers.IsCreating && !_done ? Visibility.Visible : Visibility.Collapsed;
         NextButton.Content = _done ? Strings.Done : isLast ? Strings.Create : Strings.Next;
 
-        // Sin aceptar el EULA no se puede crear, así que el botón no está.
-        var canContinue = _done || (!_servers.IsCreating && SelectedVersion is not null && (!isLast || EulaSwitch.IsOn));
+        var canContinue = _done || (!_servers.IsCreating && SelectedVersion is not null);
         NextButton.Visibility = canContinue ? Visibility.Visible : Visibility.Collapsed;
     }
 
@@ -238,7 +236,11 @@ internal sealed partial class CreatePage : UserControl, IPage
         Summary.Children.Add(content);
     }
 
-    private void OnEulaChanged(object sender, RoutedEventArgs e) => ShowStep(_step);
+    private void OnEulaChanged(object sender, RoutedEventArgs e)
+    {
+        if (EulaSwitch.IsOn)
+            Message.IsOpen = false;
+    }
 
     private void OnBackClick(object sender, RoutedEventArgs e)
     {
@@ -264,6 +266,14 @@ internal sealed partial class CreatePage : UserControl, IPage
 
         if (_step < _steps.Length - 1)
             ShowStep(_step + 1);
+        else if (!EulaSwitch.IsOn)
+        {
+            // El botón está siempre: se avisa al pulsarlo sin haber aceptado.
+            Message.Severity = InfoBarSeverity.Warning;
+            Message.Message = Strings.EulaRequired;
+            Message.IsOpen = true;
+            Message.StartBringIntoView();
+        }
         else
             await CreateAsync();
     }

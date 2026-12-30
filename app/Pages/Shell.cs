@@ -13,10 +13,25 @@ internal static class Shell
         Process.Start(new ProcessStartInfo { FileName = directory, UseShellExecute = true });
     }
 
-    public static void CopyAddress(string serverDirectory)
+    /// <summary>Copia la dirección pública. Devuelve el error si no se ha podido averiguar.</summary>
+    public static async Task<string?> CopyAddressAsync(string serverDirectory)
+    {
+        try
+        {
+            CopyText(await Network.PublicAddressAsync(ServerProperties.Port(serverDirectory)));
+            return null;
+        }
+        catch (HttpRequestException ex)
+        {
+            SessionLog.Write(LogLevel.Error, ex.ToString());
+            return Strings.CouldNotGetAddress;
+        }
+    }
+
+    public static void CopyText(string text)
     {
         var data = new DataPackage();
-        data.SetText(Network.LocalAddress(ServerProperties.Port(serverDirectory)));
+        data.SetText(text);
         Clipboard.SetContent(data);
     }
 }

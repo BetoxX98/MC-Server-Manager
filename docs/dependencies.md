@@ -10,6 +10,7 @@ Servicios y software de terceros de los que dependen la [aplicación](app-archit
 | Mojang (`piston-data.mojang.com`, `launcher.mojang.com`) | Descargar el `server.jar` de Vanilla | Al crear, si no está descargado | No se puede crear |
 | Fabric (`meta.fabricmc.net`) | Descargar el `.jar` del servidor Fabric | Al crear, si no está descargado | No se puede crear |
 | Las direcciones que trae cada `.mrpack` | Descargar los mods del modpack | Al crear con modpack, los mods que no estén descargados | No se puede crear |
+| ipify (`api.ipify.org`) | Saber la IP pública | Al copiar la dirección de un servidor | No se copia nada y se avisa |
 
 Las direcciones de Java y de los servidores están en `versions.json`. Lo ya descargado se reutiliza (ver [Datos en disco](cli-architecture.md#datos-en-disco)).
 

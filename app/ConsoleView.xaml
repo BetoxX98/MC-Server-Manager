@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="McServerManager.App.ConsoleView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="ConsoleTimeBrush" Color="#7D8A99" />
+                    <SolidColorBrush x:Key="ConsoleSetupBrush" Color="#A78BFA" />
+                    <SolidColorBrush x:Key="ConsoleInfoBrush" Color="#5FBF8A" />
+                    <SolidColorBrush x:Key="ConsoleWarningBrush" Color="#FBBF24" />
+                    <SolidColorBrush x:Key="ConsoleErrorBrush" Color="#F87171" />
+                    <SolidColorBrush x:Key="ConsoleReadyBrush" Color="#4ADE80" />
+                    <SolidColorBrush x:Key="ConsolePlayerBrush" Color="#60C8FA" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="ConsoleTimeBrush" Color="#6E7781" />
+                    <SolidColorBrush x:Key="ConsoleSetupBrush" Color="#6D28D9" />
+                    <SolidColorBrush x:Key="ConsoleInfoBrush" Color="#3D7A57" />
+                    <SolidColorBrush x:Key="ConsoleWarningBrush" Color="#B45309" />
+                    <SolidColorBrush x:Key="ConsoleErrorBrush" Color="#C81E1E" />
+                    <SolidColorBrush x:Key="ConsoleReadyBrush" Color="#15803D" />
+                    <SolidColorBrush x:Key="ConsolePlayerBrush" Color="#0369A1" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Border Style="{StaticResource CardStyle}" Padding="0">
+        <Grid>
+            <!-- Los colores de cada parte: desde aquí siguen al tema. -->
+            <StackPanel Visibility="Collapsed">
+                <TextBlock x:Name="TimeColor" Foreground="{ThemeResource ConsoleTimeBrush}" />
+                <TextBlock x:Name="SetupColor" Foreground="{ThemeResource ConsoleSetupBrush}" />
+                <TextBlock x:Name="InfoColor" Foreground="{ThemeResource ConsoleInfoBrush}" />
+                <TextBlock x:Name="WarningColor" Foreground="{ThemeResource ConsoleWarningBrush}" />
+                <TextBlock x:Name="ErrorColor" Foreground="{ThemeResource ConsoleErrorBrush}" />
+                <TextBlock x:Name="ReadyColor" Foreground="{ThemeResource ConsoleReadyBrush}" />
+                <TextBlock x:Name="PlayerColor" Foreground="{ThemeResource ConsolePlayerBrush}" />
+                <TextBlock x:Name="NormalColor" Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                <TextBlock x:Name="DetailColor" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+
+            <!-- Un editor de solo lectura, para que se seleccione como cualquier texto. Sin fondo ni borde. -->
+            <RichEditBox x:Name="Output" IsReadOnly="True" TextWrapping="Wrap" FontSize="12" Padding="12,10,52,10" BorderThickness="0"
+                         FontFamily="CaskaydiaMono Nerd Font, Cascadia Mono, Consolas" IsSpellCheckEnabled="False"
+                         IsTextPredictionEnabled="False" ClipboardCopyFormat="PlainText" DisabledFormattingAccelerators="All"
+                         Loaded="OnOutputLoaded">
+                <RichEditBox.Resources>
+                    <SolidColorBrush x:Key="TextControlBackground" Color="Transparent" />
+                    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="Transparent" />
+                    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="Transparent" />
+                    <Thickness x:Key="TextControlBorderThemeThickness">0</Thickness>
+                    <Thickness x:Key="TextControlBorderThemeThicknessFocused">0</Thickness>
+                </RichEditBox.Resources>
+            </RichEditBox>
+
+            <Button x:Name="CopyButton" Width="40" Height="36" Padding="0" Margin="0,4,16,0" HorizontalAlignment="Right" VerticalAlignment="Top"
+                    Background="Transparent" BorderThickness="0" Click="OnCopyClick" Visibility="Collapsed">
+                <FontIcon x:Name="CopyIcon" Glyph="&#xE8C8;" FontSize="14" />
+            </Button>
+        </Grid>
+    </Border>
+</UserControl>

@@ -8,11 +8,114 @@
     xmlns:pages="using:McServerManager.App.Pages"
     xmlns:toolkit="using:CommunityToolkit.WinUI.Controls">
 
+    <UserControl.Resources>
+        <!-- Pestañas: todas tienen su línea apagada y en la elegida se extiende, desde el centro, la de
+             color. La curva es la del cambio de página (ViewTransition). -->
+        <Style x:Key="TabStyle" TargetType="SelectorBarItem">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorPrimaryBrush}" />
+            <Setter Property="Padding" Value="12,5,12,3" />
+            <Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
+            <Setter Property="FontFamily" Value="{ThemeResource ContentControlThemeFontFamily}" />
+            <Setter Property="FontSize" Value="{ThemeResource ControlContentThemeFontSize}" />
+            <Setter Property="UseSystemFocusVisuals" Value="True" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="SelectorBarItem">
+                        <Grid x:Name="PART_ContainerRoot" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" RowDefinitions="Auto,Auto">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CombinedStates">
+                                    <VisualStateGroup.Transitions>
+                                        <!-- La que se deja de elegir se recoge. -->
+                                        <VisualTransition From="SelectedNormal" To="UnselectedNormal">
+                                            <Storyboard>
+                                                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="LineScale" Storyboard.TargetProperty="ScaleX">
+                                                    <DiscreteDoubleKeyFrame KeyTime="0" Value="1" />
+                                                    <SplineDoubleKeyFrame KeyTime="0:0:0.2" Value="0" KeySpline="0.1,0.9 0.2,1" />
+                                                </DoubleAnimationUsingKeyFrames>
+                                            </Storyboard>
+                                        </VisualTransition>
+                                    </VisualStateGroup.Transitions>
+                                    <VisualState x:Name="UnselectedNormal" />
+                                    <VisualState x:Name="UnselectedPointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Target="PART_ContainerRoot.Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}" />
+                                            <Setter Target="PART_TextVisual.Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="UnselectedPressed">
+                                        <VisualState.Setters>
+                                            <Setter Target="PART_ContainerRoot.Background" Value="{ThemeResource SubtleFillColorTertiaryBrush}" />
+                                            <Setter Target="PART_TextVisual.Foreground" Value="{ThemeResource TextFillColorTertiaryBrush}" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                    <VisualState x:Name="SelectedNormal">
+                                        <Storyboard>
+                                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="LineScale" Storyboard.TargetProperty="ScaleX">
+                                                <SplineDoubleKeyFrame KeyTime="0:0:0.3" Value="1" KeySpline="0.1,0.9 0.2,1" />
+                                            </DoubleAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="SelectedPointerOver">
+                                        <VisualState.Setters>
+                                            <Setter Target="PART_TextVisual.Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </VisualState.Setters>
+                                        <Storyboard>
+                                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="LineScale" Storyboard.TargetProperty="ScaleX">
+                                                <SplineDoubleKeyFrame KeyTime="0:0:0.3" Value="1" KeySpline="0.1,0.9 0.2,1" />
+                                            </DoubleAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="SelectedPressed">
+                                        <VisualState.Setters>
+                                            <Setter Target="PART_TextVisual.Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </VisualState.Setters>
+                                        <Storyboard>
+                                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="LineScale" Storyboard.TargetProperty="ScaleX">
+                                                <SplineDoubleKeyFrame KeyTime="0:0:0.3" Value="1" KeySpline="0.1,0.9 0.2,1" />
+                                            </DoubleAnimationUsingKeyFrames>
+                                        </Storyboard>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+
+                            <TextBlock x:Name="PART_TextVisual" Margin="{TemplateBinding Padding}" Text="{TemplateBinding Text}"
+                                       FontFamily="{TemplateBinding FontFamily}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" />
+                            <Rectangle Grid.Row="1" Height="3" Margin="12,2,12,0" RadiusX="1.5" RadiusY="1.5" Fill="{ThemeResource ControlStrongFillColorDisabledBrush}" Opacity="0.4" />
+                            <Rectangle x:Name="PART_SelectionVisual" Grid.Row="1" Height="3" Margin="12,2,12,0" RadiusX="1.5" RadiusY="1.5"
+                                       Fill="{ThemeResource AccentFillColorDefaultBrush}" RenderTransformOrigin="0.5,0.5">
+                                <Rectangle.RenderTransform>
+                                    <ScaleTransform x:Name="LineScale" ScaleX="0" />
+                                </Rectangle.RenderTransform>
+                            </Rectangle>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
     <Grid Margin="40,0,40,24" RowDefinitions="Auto,Auto,*" RowSpacing="12">
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
-            <StackPanel VerticalAlignment="Center" Spacing="2">
-                <local:StatusBadge x:Name="Badge" />
-                <TextBlock x:Name="Detail" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+            <!-- En columnas: estado, versión y tipo. -->
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="20">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{x:Bind res:Strings.Status}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                    <!-- El mismo indicador de las listas, ampliado. -->
+                    <Viewbox Height="24" HorizontalAlignment="Left">
+                        <local:StatusBadge x:Name="Badge" />
+                    </Viewbox>
+                </StackPanel>
+                <Border Width="1" Margin="0,4" Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{x:Bind res:Strings.Version}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                    <TextBlock x:Name="VersionText" FontSize="18" FontWeight="SemiBold" />
+                </StackPanel>
+                <Border Width="1" Margin="0,4" Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{x:Bind res:Strings.ServerType}" Style="{StaticResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                    <TextBlock x:Name="TypeText" FontSize="18" FontWeight="SemiBold" />
+                </StackPanel>
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
                 <Button x:Name="StartButton" Width="48" Height="36" Padding="0" Style="{StaticResource AccentButtonStyle}"
@@ -52,36 +155,17 @@
         </Grid>
 
         <SelectorBar x:Name="Tabs" Grid.Row="1" SelectionChanged="OnTabChanged">
-            <SelectorBarItem x:Name="ConsoleTab" Text="{x:Bind res:Strings.TabConsole}" IsSelected="True" />
-            <SelectorBarItem x:Name="SettingsTab" Text="{x:Bind res:Strings.TabSettings}" />
-            <SelectorBarItem x:Name="PlayersTab" Text="{x:Bind res:Strings.TabPlayers}" />
+            <SelectorBarItem x:Name="ConsoleTab" Style="{StaticResource TabStyle}" Text="{x:Bind res:Strings.TabConsole}" IsSelected="True" />
+            <SelectorBarItem x:Name="SettingsTab" Style="{StaticResource TabStyle}" Text="{x:Bind res:Strings.TabSettings}" />
+            <SelectorBarItem x:Name="PlayersTab" Style="{StaticResource TabStyle}" Text="{x:Bind res:Strings.TabPlayers}" />
         </SelectorBar>
 
         <Grid x:Name="ConsolePanel" Grid.Row="2" RowDefinitions="*,Auto" RowSpacing="8">
-            <Border Style="{StaticResource CardStyle}" Padding="0">
-                <ListView x:Name="Lines" SelectionMode="None">
-                    <ListView.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <ItemsStackPanel ItemsUpdatingScrollMode="KeepLastItemInView" />
-                        </ItemsPanelTemplate>
-                    </ListView.ItemsPanel>
-                    <ListView.ItemContainerStyle>
-                        <Style TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
-                            <Setter Property="MinHeight" Value="0" />
-                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                        </Style>
-                    </ListView.ItemContainerStyle>
-                    <ListView.ItemTemplate>
-                        <DataTemplate x:DataType="x:String">
-                            <local:ConsoleLineView Text="{x:Bind}" />
-                        </DataTemplate>
-                    </ListView.ItemTemplate>
-                </ListView>
-            </Border>
+            <local:ConsoleView x:Name="Output" />
             <TextBlock x:Name="ExternalNotice" Text="{x:Bind res:Strings.ExternalConsole}" Visibility="Collapsed"
                        HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24" TextAlignment="Center" TextWrapping="Wrap"
                        Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-            <TextBox x:Name="CommandBox" Grid.Row="1" PlaceholderText="{x:Bind res:Strings.CommandHint}" FontFamily="Consolas"
+            <TextBox x:Name="CommandBox" Grid.Row="1" PlaceholderText="{x:Bind res:Strings.CommandHint}" FontFamily="CaskaydiaMono Nerd Font, Cascadia Mono, Consolas"
                      KeyDown="OnCommandKeyDown" AutomationProperties.Name="{x:Bind res:Strings.Command}" />
         </Grid>
 

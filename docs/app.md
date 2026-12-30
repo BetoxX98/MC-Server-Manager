@@ -22,7 +22,7 @@ Aplicación de escritorio para preparar y manejar, en pocos segundos, un servido
 ### Manejar servidores
 
 - Arrancarlos y pararlos. Al pararlos se guarda el mundo.
-- Copiar la dirección para que se conecten otras personas de tu red.
+- Copiar la dirección pública para que se conecten otras personas.
 - Abrir su carpeta y, en Fabric, la de sus mods.
 - Borrarlos.
 
@@ -74,6 +74,7 @@ Mientras está iniciando o deteniéndose aparece una barra de carga y no se pued
 | Ajuste | Qué hace | Por defecto |
 |---|---|---|
 | Carpeta de servidores | Dónde se crean y se buscan los servidores. No se puede cambiar con uno encendido o creándose | `servers/` |
+| Modpacks | Abre la carpeta `modpacks/`. Cada `.mrpack` va en la subcarpeta de su versión de Minecraft | |
 | Tema | Claro, oscuro o el de Windows | Windows |
 | Idioma | Español, inglés o el de Windows (si no es español, inglés). Se aplica al momento. No se puede cambiar mientras se crea un servidor | Windows |
 | Icono en la bandeja | Activa el [panel inferior](#5-panel-inferior) y, con él, el funcionamiento en segundo plano | Activado |
@@ -83,21 +84,21 @@ Mientras está iniciando o deteniéndose aparece una barra de carga y no se pued
 
 ## 3. Crear un servidor
 
-Un asistente de cuatro pasos. Se avanza y retrocede entre ellos, y todo viene relleno salvo el nombre. La ventana se hace más alta y permite ajustar el alto.
+Un asistente de cuatro pasos. Se avanza y retrocede entre ellos, y todo viene relleno salvo el nombre.
 
 | Paso | Qué se decide | Por defecto |
 |---|---|---|
 | 1. Básico | Versión, nombre, tipo y modpack | Primera versión del catálogo, Vanilla, sin modpack |
 | 2. Servidor | RAM, puerto, máximo de jugadores y modo online | 2 GB, 25565, 20, activado |
 | 3. Mundo | Modo de juego y dificultad | Supervivencia, fácil |
-| 4. Resumen | Repaso de lo elegido, EULA y arrancar al terminar | Ambos activados |
+| 4. Resumen | Repaso de lo elegido, arrancar al terminar y EULA | Arrancar, activado; el EULA, sin aceptar |
 
 - El nombre debe ser válido como nombre de carpeta y no repetirse dentro de la misma versión.
 - **Fabric** solo aparece en las versiones que lo admiten.
 - **Modpack** solo aparece con Fabric. Su botón de carpeta abre el sitio donde dejar los `.mrpack`; al volver, la lista ya los incluye.
 - No se comprueba que el modpack corresponda a la versión de su carpeta.
 - Para añadir mods a mano, copia los `.jar` en la carpeta de mods del servidor. La mayoría necesitan también Fabric API.
-- Sin aceptar el [EULA de Minecraft](https://aka.ms/MinecraftEULA) no se puede crear.
+- Sin aceptar el [EULA de Minecraft](https://aka.ms/MinecraftEULA) no se puede crear: al pulsar **Crear** sin aceptarlo, sale un aviso.
 - Arrancar al terminar no se ofrece si ya hay otro servidor encendido.
 
 Al pulsar **Crear** se muestra el avance de las descargas. Se puede salir de esta pantalla sin interrumpirlas y volver desde **Crear servidor**. Si se ha pedido arrancarlo, al terminar se entra directamente a gestionarlo.
@@ -114,12 +115,12 @@ Nombre del servidor
 └── Consola | Configuración | Jugadores
 ```
 
-- **Dirección** copia la IP local y el puerto. Solo con el servidor encendido.
+- **Dirección** copia la IP pública y el puerto. Solo con el servidor encendido. Para entrar desde fuera de tu red hay que abrir ese puerto en el router.
 - **Mods** solo está en los servidores Fabric.
 
 ### Consola
 
-Lo que escribe el servidor, en directo y con colores según el tipo de mensaje. Con el servidor encendido, debajo se escriben los comandos, sin la barra inicial, y se envían con **Intro**. Lo escrito se conserva hasta que se arranca otro servidor o se cierra la aplicación.
+Lo que escribe el servidor, en directo y con colores según el tipo de mensaje. Con el servidor encendido, debajo se escriben los comandos, sin la barra inicial, y se envían con **Intro**. Lo escrito se conserva hasta que se arranca otro servidor o se cierra la aplicación. Se pueden seleccionar varias líneas arrastrando y copiarlas con **Ctrl + C**; el botón de arriba a la derecha copia toda la consola.
 
 ### Configuración
 
@@ -169,7 +170,7 @@ Se cierra al hacer clic fuera.
 | | Icono activado | Icono desactivado |
 |---|---|---|
 | Cerrar la ventana | La oculta; la aplicación sigue abierta | Sale de la aplicación |
-| Cómo salir | **Salir**, en el menú del icono | Cerrando la ventana |
+| Cómo salir | **Salir**, en el menú del icono o en los ajustes | Cerrando la ventana o con **Salir**, en los ajustes |
 | Arrancar con Windows | Se abre en la bandeja | Se abre la ventana |
 
 Al salir:
